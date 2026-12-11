@@ -1,0 +1,31 @@
+name: Deploy PLANKARTA to MilesWeb via FTP
+
+on:
+  workflow_dispatch:
+  # Uncomment the lines below after adding FTP_SERVER, FTP_USERNAME, and FTP_PASSWORD
+  # in GitHub Repository Settings -> Secrets and variables -> Actions:
+  # push:
+  #   branches:
+  #     - main
+
+jobs:
+  deploy:
+    name: Upload site files to MilesWeb
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync files to MilesWeb public_html
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.cpanel.yml
+            **/README.md

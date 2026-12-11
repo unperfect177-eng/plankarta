@@ -1,0 +1,16 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/$USER/public_html/
+    - /bin/cp -f index.html $DEPLOYPATH
+    - /bin/cp -f goal-planner.html $DEPLOYPATH
+    - /bin/cp -f scheme-comparison.html $DEPLOYPATH
+    - /bin/cp -f about.html $DEPLOYPATH
+    - /bin/cp -f contact.html $DEPLOYPATH
+    - /bin/cp -f privacy-policy.html $DEPLOYPATH
+    - /bin/cp -f disclaimer.html $DEPLOYPATH
+    - /bin/cp -f ads.txt $DEPLOYPATH
+    - /bin/cp -f robots.txt $DEPLOYPATH
+    - /bin/cp -f sitemap.xml $DEPLOYPATH
+    - /bin/cp -Rf assets $DEPLOYPATH
+    - /bin/cp -Rf guides $DEPLOYPATH

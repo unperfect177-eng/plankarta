@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | PLANKARTA</title>
+  <meta name="description" content="Contact the PLANKARTA team for calculator suggestions, bug reports, or general inquiries." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>PLANKARTA</span>
+        <span class="brand-tag">India Finance</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="goal-planner.html">Goal Planner</a>
+        <a href="scheme-comparison.html">Scheme Comparison</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Contact</div>
+      <h1>Contact PLANKARTA</h1>
+      <p class="lead" style="margin:0;">Questions, feature ideas, or corrections? We'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <main class="container section">
+    <div class="grid-2">
+      <section class="card">
+        <h2>Send a Message</h2>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="c-name">Your Name</label>
+            <input type="text" id="c-name" required placeholder="e.g. Aarav Sharma" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="c-topic">Topic</label>
+            <select id="c-topic">
+              <option>Calculator Feedback</option>
+              <option>Feature Request</option>
+              <option>Content / Guide Correction</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" rows="4" required placeholder="Write your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Prepare Email</button>
+          <p class="hint" id="contact-status" style="margin-top:0.75rem;"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Direct Contact Details</h2>
+        <p style="color:var(--text-muted);">
+          <strong>Email:</strong> <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a><br />
+          <span class="hint">(Update this email address once your custom domain is configured on MilesWeb.)</span>
+        </p>
+        <div class="notice">
+          <strong>Please Note:</strong> PLANKARTA cannot offer personalized investment, tax, or portfolio advice via email. Please do not share sensitive banking, PAN, or Aadhaar details.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>&copy; 2026 PLANKARTA.</span>
+        <span><a href="about.html">About</a> &bull; <a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="disclaimer.html">Disclaimer</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("c-name").value.trim();
+      const email = document.getElementById("c-email").value.trim();
+      const topic = document.getElementById("c-topic").value;
+      const msg = document.getElementById("c-msg").value.trim();
+      const subject = encodeURIComponent(`[PLANKARTA] ${topic} from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${msg}`);
+      document.getElementById("contact-status").textContent = "Opening your default email app with your pre-filled message...";
+      window.location.href = `mailto:contact@yourdomain.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>

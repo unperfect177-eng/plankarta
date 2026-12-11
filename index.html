@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLANKARTA — India Personal Finance Calculators, Goal Planner &amp; Scheme Comparison</title>
+  <meta name="description" content="Free Indian personal finance calculators: plan monthly savings for your goals, compare FD, RD, PPF, NPS, and Mutual Fund SIP side by side with inflation-adjusted today's money charts." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Google AdSense: Uncomment and replace ca-pub-0000000000000000 after approval -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script> -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>PLANKARTA</span>
+        <span class="brand-tag">India Finance</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="goal-planner.html">Goal Planner</a>
+        <a href="scheme-comparison.html">Scheme Comparison</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- AdSense Slot: Header Leaderboard (728x90 desktop / responsive mobile) -->
+  <div class="container ad-wrapper">
+    <div class="ad-slot ad-slot-header" aria-label="Advertisement slot">
+      <span class="ad-slot-label">Advertisement</span>
+      <span>Reserved Header Ad Slot (728 × 90 Responsive)</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">100% Free &bull; Browser-Only &bull; India Focused</span>
+        <h1>Plan Your Financial Goals in Real Rupees, Not Guesswork</h1>
+        <p class="lead">
+          Calculate exact monthly investments for your future goals, compare <strong>FD, RD, PPF, NPS, and Mutual Fund SIP</strong> side by side, and see what your corpus is actually worth in <strong>today's money</strong> after inflation.
+        </p>
+        <div class="btn-row">
+          <a href="goal-planner.html" class="btn btn-primary">Open Goal Planner &rarr;</a>
+          <a href="scheme-comparison.html" class="btn btn-secondary">Compare 5 Schemes Side by Side</a>
+        </div>
+      </div>
+
+      <div class="card card-highlight">
+        <h2 style="font-size:1.15rem;margin-bottom:0.6rem;">Quick Goal Snapshot</h2>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;">
+          Want to see how inflation changes your target? Test a quick goal right here:
+        </p>
+        <div class="form-group">
+          <div class="form-label-row">
+            <label for="quick-target">I need (in today's money)</label>
+            <span class="hint num" id="quick-target-label">₹25,00,000</span>
+          </div>
+          <input type="range" id="quick-target" min="500000" max="20000000" step="100000" value="2500000" />
+        </div>
+        <div class="grid-2" style="gap:0.75rem;margin-bottom:0.9rem;">
+          <div class="form-group" style="margin:0;">
+            <label for="quick-years">In (Years)</label>
+            <input type="number" id="quick-years" min="1" max="40" value="10" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="quick-rate">Expected Return (%)</label>
+            <input type="number" id="quick-rate" min="1" max="25" step="0.5" value="12" />
+          </div>
+        </div>
+        <div class="kpi-box primary" style="margin-bottom:0.75rem;">
+          <div class="kpi-label">Monthly Investment Needed (at 6% inflation)</div>
+          <div class="kpi-value num" id="quick-monthly-out">₹19,296 / mo</div>
+          <div class="kpi-sub num" id="quick-inflated-out">Future inflated target: ₹44,77,119</div>
+        </div>
+        <a href="goal-planner.html" class="btn btn-outline btn-sm" style="width:100%;">Customize Inflation, Schedule &amp; Chart &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section">
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <article class="card card-highlight">
+        <span class="badge badge-blue" style="margin-bottom:0.6rem;">Calculator 1</span>
+        <h2>Goal Planner ("How much per month?")</h2>
+        <p style="color:var(--text-muted);">
+          Set a target like ₹50 Lakh in 15 years for child education, a home down payment, or retirement. Toggle whether your goal is in today's purchasing power, inspect the inflation-adjusted growth chart, and view a year-by-year savings table.
+        </p>
+        <a href="goal-planner.html" class="btn btn-primary btn-sm">Launch Goal Planner &rarr;</a>
+      </article>
+
+      <article class="card card-green">
+        <span class="badge badge-green" style="margin-bottom:0.6rem;">Calculator 2</span>
+        <h2>5-Scheme Comparison (FD vs RD vs PPF vs NPS vs SIP)</h2>
+        <p style="color:var(--text-muted);">
+          Compare Fixed Deposits, Recurring Deposits, Public Provident Fund, National Pension System, and Equity Mutual Fund SIPs side by side with interactive growth-over-time lines, final value bar charts, and real inflation-adjusted returns.
+        </p>
+        <a href="scheme-comparison.html" class="btn btn-secondary btn-sm">Compare Schemes Now &rarr;</a>
+      </article>
+    </div>
+
+    <!-- AdSense Slot: In-Content Mid Banner -->
+    <div class="ad-slot ad-slot-incontent" aria-label="Advertisement slot">
+      <span class="ad-slot-label">Advertisement</span>
+      <span>Reserved In-Content Ad Slot (Responsive Banner)</span>
+    </div>
+
+    <section style="margin-top:2rem;">
+      <h2>Indian Savings &amp; Investment Schemes at a Glance</h2>
+      <p style="color:var(--text-muted);margin-bottom:1.1rem;">
+        Typical benchmark characteristics (illustrative rates—customize any rate inside our comparison tool):
+      </p>
+      <div class="grid-5">
+        <div class="card">
+          <h3>FD</h3>
+          <p class="hint" style="margin:0 0 0.4rem;">Fixed Deposit</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Quarterly compounding, fixed return (~6.5%–7.5%), high safety, interest taxed at slab.</p>
+        </div>
+        <div class="card">
+          <h3>RD</h3>
+          <p class="hint" style="margin:0 0 0.4rem;">Recurring Deposit</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Monthly disciplined bank savings (~6.5%–7.2%), quarterly compounded, taxable interest.</p>
+        </div>
+        <div class="card">
+          <h3>PPF</h3>
+          <p class="hint" style="margin:0 0 0.4rem;">Public Provident Fund</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Govt-backed (~7.1%), 15-yr lock-in, EEE tax-free status under Old Regime, ₹1.5L/yr cap.</p>
+        </div>
+        <div class="card">
+          <h3>NPS</h3>
+          <p class="hint" style="margin:0 0 0.4rem;">National Pension System</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Equity + Debt blend (~9%–11% historical), retirement lock-in, extra 80CCD tax benefits.</p>
+        </div>
+        <div class="card">
+          <h3>MF SIP</h3>
+          <p class="hint" style="margin:0 0 0.4rem;">Mutual Fund SIP</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin:0;">Market-linked (~10%–14% long-term equity), high liquidity, best potential to beat inflation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:2.25rem;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+        <h2 style="margin:0;">Personal Finance Guides (India)</h2>
+        <a href="guides/index.html" style="font-weight:700;">View all guides &rarr;</a>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3><a href="guides/ppf-guide.html">PPF Complete Guide</a></h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.6rem;">How the 5th-of-month interest rule, 15-year lock-in, extension blocks, and EEE tax status work.</p>
+          <a href="guides/ppf-guide.html" class="hint" style="font-weight:700;color:var(--blue-800);">Read guide &rarr;</a>
+        </article>
+        <article class="card">
+          <h3><a href="guides/sip-guide.html">Mutual Fund SIP Guide</a></h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.6rem;">Rupee cost averaging, equity vs hybrid funds, step-up SIP strategy, and LTCG rules.</p>
+          <a href="guides/sip-guide.html" class="hint" style="font-weight:700;color:var(--blue-800);">Read guide &rarr;</a>
+        </article>
+        <article class="card">
+          <h3><a href="guides/compounding-guide.html">Compounding &amp; Inflation</a></h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.6rem;">Why nominal returns mislead you, how real returns are calculated, and why starting early wins.</p>
+          <a href="guides/compounding-guide.html" class="hint" style="font-weight:700;color:var(--blue-800);">Read guide &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="notice" style="margin-top:2rem;">
+      <strong>Important Notice:</strong> All figures generated on PLANKARTA are mathematical projections for educational planning only—not guaranteed returns and not financial, investment, or tax advice. <a href="disclaimer.html">Read full disclaimer</a>.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>PLANKARTA</h4>
+          <p style="font-size:0.86rem;line-height:1.55;margin:0;">
+            Free, fast, browser-based personal finance calculators and educational guides built for Indian savers and goal planners.
+          </p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul>
+            <li><a href="goal-planner.html">Goal Planner</a></li>
+            <li><a href="scheme-comparison.html">FD vs RD vs PPF vs NPS vs SIP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="guides/ppf-guide.html">PPF Guide</a></li>
+            <li><a href="guides/fd-guide.html">FD &amp; RD Guide</a></li>
+            <li><a href="guides/sip-guide.html">Mutual Fund SIP Guide</a></li>
+            <li><a href="guides/nps-guide.html">NPS Guide</a></li>
+            <li><a href="guides/compounding-guide.html">Compounding &amp; Inflation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="about.html">About PLANKARTA</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PLANKARTA. Educational projections only, not financial advice.</span>
+        <span>All calculations run privately in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/finance.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      const targetEl = document.getElementById("quick-target");
+      const targetLabel = document.getElementById("quick-target-label");
+      const yearsEl = document.getElementById("quick-years");
+      const rateEl = document.getElementById("quick-rate");
+      const monthlyOut = document.getElementById("quick-monthly-out");
+      const inflatedOut = document.getElementById("quick-inflated-out");
+
+      function updateQuick() {
+        const target = Number(targetEl.value) || 2500000;
+        const years = Number(yearsEl.value) || 10;
+        const rate = Number(rateEl.value) || 12;
+        targetLabel.textContent = PlankartaFinance.formatINR(target);
+
+        const res = PlankartaFinance.calculateGoalPlan({
+          targetAmount: target,
+          years,
+          annualReturnPct: rate,
+          inflationPct: 6,
+          targetInTodaysMoney: true,
+        });
+
+        monthlyOut.textContent = `${PlankartaFinance.formatINR(res.monthlyRequired)} / mo`;
+        inflatedOut.textContent = `Future inflated target: ${PlankartaFinance.formatINR(res.nominalTarget)}`;
+      }
+
+      [targetEl, yearsEl, rateEl].forEach((el) => el.addEventListener("input", updateQuick));
+      updateQuick();
+    })();
+  </script>
+</body>
+</html>

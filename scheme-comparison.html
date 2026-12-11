@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FD vs RD vs PPF vs NPS vs Mutual Fund SIP Comparison | PLANKARTA</title>
+  <meta name="description" content="Compare Indian savings and investment schemes side by side: FD, RD, PPF, NPS, and Mutual Fund SIP with growth-over-time charts, final value comparison, and inflation-adjusted today's money." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Google AdSense: Uncomment and replace ca-pub-0000000000000000 after approval -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script> -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>PLANKARTA</span>
+        <span class="brand-tag">India Finance</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="goal-planner.html">Goal Planner</a>
+        <a href="scheme-comparison.html" class="active">Scheme Comparison</a>
+        <a href="guides/index.html">Guides</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- AdSense Slot: Header Leaderboard -->
+  <div class="container ad-wrapper">
+    <div class="ad-slot ad-slot-header" aria-label="Advertisement slot">
+      <span class="ad-slot-label">Advertisement</span>
+      <span>Reserved Header Ad Slot (728 × 90 Responsive)</span>
+    </div>
+  </div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Scheme Comparison</div>
+      <h1>Compare Indian Investment Schemes Side by Side</h1>
+      <p class="lead" style="margin:0;">
+        Compare <strong>FD, RD, PPF, NPS, and Mutual Fund SIP</strong> over time, customize expected returns, and toggle <strong>Inflation-Adjusted View (Today's Money)</strong>.
+      </p>
+    </div>
+  </div>
+
+  <div class="container content-layout">
+    <main>
+      <div class="calc-grid">
+        <!-- Controls Panel -->
+        <section class="card" aria-label="Comparison controls">
+          <h2 style="font-size:1.15rem;margin-bottom:0.85rem;">1. Investment Inputs</h2>
+
+          <div class="form-group">
+            <label style="display:block;margin-bottom:0.35rem;">Investment Mode</label>
+            <div class="segmented">
+              <button type="button" id="mode-monthly" class="active">Monthly (₹/mo)</button>
+              <button type="button" id="mode-lumpsum">One-Time Lump Sum</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="cmp-amount" id="cmp-amount-label">Monthly Investment (₹)</label>
+              <span class="hint num" id="cmp-amount-compact">₹10,000</span>
+            </div>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="cmp-amount" min="500" max="50000000" step="500" value="10000" />
+            </div>
+            <input type="range" id="cmp-amount-range" min="1000" max="100000" step="1000" value="10000" />
+            <div class="preset-row" id="amount-presets">
+              <button type="button" class="chip-btn amt-chip" data-amt="5000">₹5,000</button>
+              <button type="button" class="chip-btn amt-chip" data-amt="10000">₹10,000</button>
+              <button type="button" class="chip-btn amt-chip" data-amt="25000">₹25,000</button>
+              <button type="button" class="chip-btn amt-chip" data-amt="50000">₹50,000</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="cmp-years">Investment Duration (Years)</label>
+              <span class="hint num" id="cmp-years-badge">15 yrs</span>
+            </div>
+            <input type="number" id="cmp-years" min="1" max="45" step="1" value="15" />
+            <input type="range" id="cmp-years-range" min="1" max="35" step="1" value="15" />
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="cmp-inflation">Inflation Rate (% p.a.)</label>
+              <span class="hint num" id="cmp-inf-badge">6.0%</span>
+            </div>
+            <input type="number" id="cmp-inflation" min="0" max="15" step="0.5" value="6" />
+            <input type="range" id="cmp-inflation-range" min="0" max="12" step="0.5" value="6" />
+          </div>
+
+          <div class="toggle-card">
+            <div>
+              <strong>Inflation-Adjusted View</strong>
+              <span>Display charts &amp; headline values in today's purchasing power instead of nominal rupees.</span>
+            </div>
+            <label class="switch" aria-label="Show inflation-adjusted today's money view">
+              <input type="checkbox" id="cmp-real-toggle" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0;" />
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+            <h3 style="font-size:1rem;margin:0;">2. Expected Return (% p.a.)</h3>
+            <button type="button" id="reset-rates" class="chip-btn">Reset Defaults</button>
+          </div>
+
+          <div class="grid-2" style="gap:0.65rem;">
+            <div class="form-group" style="margin:0;">
+              <label for="rate-fd">FD (%)</label>
+              <input type="number" id="rate-fd" min="1" max="20" step="0.1" value="7.0" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="rate-rd">RD (%)</label>
+              <input type="number" id="rate-rd" min="1" max="20" step="0.1" value="6.8" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="rate-ppf">PPF (%)</label>
+              <input type="number" id="rate-ppf" min="1" max="20" step="0.1" value="7.1" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="rate-nps">NPS (%)</label>
+              <input type="number" id="rate-nps" min="1" max="25" step="0.1" value="10.0" />
+            </div>
+            <div class="form-group" style="margin:0;grid-column:span 2;">
+              <label for="rate-sip">Mutual Fund SIP (%)</label>
+              <input type="number" id="rate-sip" min="1" max="30" step="0.1" value="12.0" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Column -->
+        <div>
+          <div class="kpi-grid" id="cmp-summary-kpis"></div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h2 style="font-size:1.15rem;margin:0;">Growth Over Time by Scheme</h2>
+                <span class="hint" id="line-subtitle">Showing nominal maturity growth year by year</span>
+              </div>
+              <span class="badge badge-blue" id="view-mode-pill">Nominal View</span>
+            </div>
+            <div class="chart-legend" id="cmp-line-legend"></div>
+            <div class="chart-wrap">
+              <canvas id="cmp-line-chart"></canvas>
+              <div class="chart-tooltip" id="cmp-line-tooltip"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h2 style="font-size:1.15rem;margin:0;">Final Maturity Value Comparison</h2>
+                <span class="hint">Compare principal vs returns or nominal vs today's money</span>
+              </div>
+              <div class="segmented" style="width:auto;min-width:255px;">
+                <button type="button" id="bar-mode-stacked" class="active">Invested vs Gains</button>
+                <button type="button" id="bar-mode-real">Nominal vs Today's ₹</button>
+              </div>
+            </div>
+            <div class="chart-legend" id="cmp-bar-legend"></div>
+            <div class="chart-wrap">
+              <canvas id="cmp-bar-chart"></canvas>
+              <div class="chart-tooltip" id="cmp-bar-tooltip"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AdSense Slot: Between Content -->
+      <div class="ad-slot ad-slot-incontent" aria-label="Advertisement slot">
+        <span class="ad-slot-label">Advertisement</span>
+        <span>Reserved Between-Content Ad Slot (Responsive)</span>
+      </div>
+
+      <section style="margin-top:1.5rem;">
+        <h2>Side-by-Side Comparison: FD vs RD vs PPF vs NPS vs Mutual Fund SIP</h2>
+        <p style="color:var(--text-muted);font-size:0.92rem;">
+          All 5 schemes shown together with both <strong>Nominal Future Value</strong> and <strong>Today's Money (Inflation-Adjusted)</strong>, plus lock-in and tax notes.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scheme</th>
+                <th>Rate (Nominal / Real)</th>
+                <th>Total Invested</th>
+                <th>Maturity (Nominal)</th>
+                <th>Today's Money (Real)</th>
+                <th>Wealth Gained</th>
+                <th>Lock-in, Risk &amp; Tax Notes</th>
+              </tr>
+            </thead>
+            <tbody id="cmp-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="info-box" style="margin-top:1.25rem;">
+        <strong>Methodology Note:</strong> FD uses Indian quarterly compounding (in Monthly mode, each year's ₹12&times;monthly outlay is modeled as an annual FD tranche). RD compounds quarterly on each monthly deposit. PPF credits interest monthly and compounds annually (₹1.5L/year statutory limit &amp; 15-year lock-in apply). NPS and Mutual Fund SIP use standard monthly compounding.
+      </div>
+
+      <div class="notice" style="margin-top:1rem;">
+        <strong>Disclaimer:</strong> Pre-tax illustrative projections only—not guarantees and not investment or tax advice. Actual FD/RD/PPF rates change periodically, and NPS/Mutual Fund returns are market-linked. <a href="disclaimer.html">Read full disclaimer</a>.
+      </div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="ad-slot ad-slot-sidebar" aria-label="Advertisement slot">
+        <span class="ad-slot-label">Advertisement</span>
+        <span>Reserved Sidebar Ad (300 × 250)</span>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:0.5rem;">Have a Specific Target?</h3>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0;">
+          Use the Goal Planner to work backwards from a target corpus (e.g., ₹50L in 15 years) and find the monthly SIP needed.
+        </p>
+        <a href="goal-planner.html" class="btn btn-primary btn-sm" style="width:100%;">Open Goal Planner &rarr;</a>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:0.5rem;">Scheme Deep Dives</h3>
+        <ul style="padding-left:1.1rem;margin:0;font-size:0.88rem;">
+          <li><a href="guides/ppf-guide.html">Public Provident Fund (PPF)</a></li>
+          <li><a href="guides/fd-guide.html">Fixed Deposit (FD) &amp; RD</a></li>
+          <li><a href="guides/sip-guide.html">Mutual Fund SIP</a></li>
+          <li><a href="guides/nps-guide.html">National Pension System (NPS)</a></li>
+          <li><a href="guides/compounding-guide.html">Compounding &amp; Inflation</a></li>
+        </ul>
+      </div>
+
+      <div class="ad-slot ad-slot-sidebar-tall" aria-label="Advertisement slot">
+        <span class="ad-slot-label">Advertisement</span>
+        <span>Reserved Sticky Sidebar Ad (300 × 600)</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>PLANKARTA</h4>
+          <p style="font-size:0.86rem;line-height:1.55;margin:0;">Free Indian personal finance calculators and educational guides.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul>
+            <li><a href="goal-planner.html">Goal Planner</a></li>
+            <li><a href="scheme-comparison.html">Scheme Comparison</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="guides/ppf-guide.html">PPF Guide</a></li>
+            <li><a href="guides/fd-guide.html">FD &amp; RD Guide</a></li>
+            <li><a href="guides/sip-guide.html">SIP Guide</a></li>
+            <li><a href="guides/nps-guide.html">NPS Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 PLANKARTA. Projections only, not guarantees or financial advice.</span>
+        <span>Runs locally in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/finance.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      const modeMonthlyBtn = document.getElementById("mode-monthly");
+      const modeLumpsumBtn = document.getElementById("mode-lumpsum");
+      const amountLabel = document.getElementById("cmp-amount-label");
+      const amountNum = document.getElementById("cmp-amount");
+      const amountRange = document.getElementById("cmp-amount-range");
+      const amountCompact = document.getElementById("cmp-amount-compact");
+      const presetsWrap = document.getElementById("amount-presets");
+
+      const yearsNum = document.getElementById("cmp-years");
+      const yearsRange = document.getElementById("cmp-years-range");
+      const yearsBadge = document.getElementById("cmp-years-badge");
+
+      const infNum = document.getElementById("cmp-inflation");
+      const infRange = document.getElementById("cmp-inflation-range");
+      const infBadge = document.getElementById("cmp-inf-badge");
+      const realToggle = document.getElementById("cmp-real-toggle");
+
+      const rateInputs = {
+        fd: document.getElementById("rate-fd"),
+        rd: document.getElementById("rate-rd"),
+        ppf: document.getElementById("rate-ppf"),
+        nps: document.getElementById("rate-nps"),
+        sip: document.getElementById("rate-sip"),
+      };
+      const resetRatesBtn = document.getElementById("reset-rates");
+
+      const kpiWrap = document.getElementById("cmp-summary-kpis");
+      const lineSubtitle = document.getElementById("line-subtitle");
+      const viewModePill = document.getElementById("view-mode-pill");
+      const lineLegend = document.getElementById("cmp-line-legend");
+      const lineCanvas = document.getElementById("cmp-line-chart");
+      const lineTooltip = document.getElementById("cmp-line-tooltip");
+
+      const barModeStackedBtn = document.getElementById("bar-mode-stacked");
+      const barModeRealBtn = document.getElementById("bar-mode-real");
+      const barLegend = document.getElementById("cmp-bar-legend");
+      const barCanvas = document.getElementById("cmp-bar-chart");
+      const barTooltip = document.getElementById("cmp-bar-tooltip");
+
+      const tableBody = document.getElementById("cmp-table-body");
+
+      let mode = "monthly";
+      let barMode = "stacked";
+
+      function setPresetsForMode() {
+        if (mode === "monthly") {
+          amountLabel.textContent = "Monthly Investment (₹)";
+          amountRange.min = 1000;
+          amountRange.max = 100000;
+          amountRange.step = 1000;
+          amountNum.value = 10000;
+          amountRange.value = 10000;
+          presetsWrap.innerHTML = `
+            <button type="button" class="chip-btn amt-chip" data-amt="5000">₹5,000</button>
+            <button type="button" class="chip-btn amt-chip" data-amt="10000">₹10,000</button>
+            <button type="button" class="chip-btn amt-chip" data-amt="25000">₹25,000</button>
+            <button type="button" class="chip-btn amt-chip" data-amt="50000">₹50,000</button>
+          `;
+        } else {
+          amountLabel.textContent = "One-Time Lump Sum (₹)";
+          amountRange.min = 50000;
+          amountRange.max = 5000000;
+          amountRange.step = 50000;
+          amountNum.value = 500000;
+          amountRange.value = 500000;
+          presetsWrap.innerHTML = `
+            <button type="button" class="chip-btn amt-chip" data-amt="100000">₹1 Lakh</button>
+            <button type="button" class="chip-btn amt-chip" data-amt="500000">₹5 Lakh</button>
+            <button type="button" class="chip-btn amt-chip" data-amt="1000000">₹10 Lakh</button>
+            <button type="button" class="chip-btn amt-chip" data-amt="2500000">₹25 Lakh</button>
+          `;
+        }
+        bindPresetClicks();
+      }
+
+      function bindPresetClicks() {
+        presetsWrap.querySelectorAll(".amt-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            amountNum.value = btn.dataset.amt;
+            amountRange.value = Math.min(Number(amountRange.max), Number(btn.dataset.amt));
+            render();
+          });
+        });
+      }
+
+      modeMonthlyBtn.addEventListener("click", () => {
+        if (mode === "monthly") return;
+        mode = "monthly";
+        modeMonthlyBtn.classList.add("active");
+        modeLumpsumBtn.classList.remove("active");
+        setPresetsForMode();
+        render();
+      });
+
+      modeLumpsumBtn.addEventListener("click", () => {
+        if (mode === "lumpsum") return;
+        mode = "lumpsum";
+        modeLumpsumBtn.classList.add("active");
+        modeMonthlyBtn.classList.remove("active");
+        setPresetsForMode();
+        render();
+      });
+
+      barModeStackedBtn.addEventListener("click", () => {
+        barMode = "stacked";
+        barModeStackedBtn.classList.add("active");
+        barModeRealBtn.classList.remove("active");
+        render();
+      });
+
+      barModeRealBtn.addEventListener("click", () => {
+        barMode = "grouped";
+        barModeRealBtn.classList.add("active");
+        barModeStackedBtn.classList.remove("active");
+        render();
+      });
+
+      resetRatesBtn.addEventListener("click", () => {
+        const meta = PlankartaFinance.SCHEME_META;
+        Object.keys(rateInputs).forEach((k) => {
+          rateInputs[k].value = meta[k].defaultRate.toFixed(1);
+        });
+        render();
+      });
+
+      function syncPair(numEl, rangeEl) {
+        numEl.addEventListener("input", () => {
+          rangeEl.value = numEl.value;
+          render();
+        });
+        rangeEl.addEventListener("input", () => {
+          numEl.value = rangeEl.value;
+          render();
+        });
+      }
+
+      syncPair(amountNum, amountRange);
+      syncPair(yearsNum, yearsRange);
+      syncPair(infNum, infRange);
+      realToggle.addEventListener("change", render);
+      Object.values(rateInputs).forEach((inp) => inp.addEventListener("input", render));
+
+      function render() {
+        const amount = Math.max(500, Number(amountNum.value) || 10000);
+        const years = Math.max(1, Math.min(45, Number(yearsNum.value) || 15));
+        const inflationPct = Math.max(0, Math.min(20, Number(infNum.value) || 6));
+        const showReal = realToggle.checked;
+
+        amountCompact.textContent = PlankartaFinance.formatCompactINR(amount);
+        yearsBadge.textContent = `${years} yr${years > 1 ? "s" : ""}`;
+        infBadge.textContent = `${inflationPct.toFixed(1)}%`;
+
+        const rates = {
+          fd: Number(rateInputs.fd.value) || 0,
+          rd: Number(rateInputs.rd.value) || 0,
+          ppf: Number(rateInputs.ppf.value) || 0,
+          nps: Number(rateInputs.nps.value) || 0,
+          sip: Number(rateInputs.sip.value) || 0,
+        };
+
+        const cmp = PlankartaFinance.compareSchemes({
+          mode,
+          amount,
+          years,
+          inflationPct,
+          rates,
+        });
+
+        const sorted = [...cmp.results].sort((a, b) => b.nominalMaturity - a.nominalMaturity);
+        const best = sorted[0];
+        const lowest = sorted[sorted.length - 1];
+        const diffVal = showReal
+          ? best.realMaturity - lowest.realMaturity
+          : best.nominalMaturity - lowest.nominalMaturity;
+
+        kpiWrap.innerHTML = `
+          <div class="kpi-box primary">
+            <div class="kpi-label">Highest Projected (${showReal ? "Today's ₹" : "Nominal"})</div>
+            <div class="kpi-value num">${PlankartaFinance.formatINR(showReal ? best.realMaturity : best.nominalMaturity)}</div>
+            <div class="kpi-sub">${best.name} @ ${best.ratePct.toFixed(1)}%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Total Principal Invested</div>
+            <div class="kpi-value num">${PlankartaFinance.formatINR(best.totalInvested)}</div>
+            <div class="kpi-sub num">Over ${years} yrs (${inflationPct}% inflation)</div>
+          </div>
+          <div class="kpi-box emerald">
+            <div class="kpi-label">Spread (Highest vs Lowest)</div>
+            <div class="kpi-value num">+${PlankartaFinance.formatINR(diffVal)}</div>
+            <div class="kpi-sub">${best.shortName} vs ${lowest.shortName}</div>
+          </div>
+        `;
+
+        viewModePill.textContent = showReal ? "Today's Money (Inflation-Adjusted)" : "Nominal View";
+        viewModePill.className = showReal ? "badge badge-green" : "badge badge-blue";
+        lineSubtitle.textContent = showReal
+          ? `Adjusted for ${inflationPct}% annual inflation (purchasing power in today's rupees)`
+          : "Showing nominal future rupee values year by year";
+
+        const labels = cmp.results[0].yearlySeries.map((pt) => `Yr ${pt.year}`);
+        const lineSeries = cmp.results.map((s) => ({
+          name: s.shortName,
+          color: s.color,
+          values: s.yearlySeries.map((pt) => (showReal ? pt.real : pt.nominal)),
+        }));
+
+        lineLegend.innerHTML = lineSeries
+          .map(
+            (s) =>
+              `<span class="legend-item"><span class="legend-dot" style="background:${s.color};"></span>${s.name}</span>`
+          )
+          .join("");
+
+        PlankartaCharts.drawLineChart(lineCanvas, lineTooltip, {
+          labels,
+          series: lineSeries,
+          titleSuffix: showReal ? "(Today's Money)" : "(Nominal)",
+        });
+
+        // Bar Chart
+        const bars = cmp.results.map((s) => {
+          if (barMode === "stacked") {
+            const total = showReal ? s.realMaturity : s.nominalMaturity;
+            const invested = s.totalInvested;
+            const gain = Math.max(0, total - invested);
+            return {
+              label: s.shortName,
+              fullName: s.name,
+              color: s.color,
+              primaryValue: Math.min(invested, total),
+              secondaryValue: gain,
+              primaryLabel: "Invested",
+              secondaryLabel: showReal ? "Real Gain above Principal" : "Wealth Gained",
+            };
+          }
+          return {
+            label: s.shortName,
+            fullName: s.name,
+            color: s.color,
+            primaryValue: s.nominalMaturity,
+            secondaryValue: s.realMaturity,
+            primaryLabel: "Nominal Maturity",
+            secondaryLabel: "Today's Money (Real)",
+          };
+        });
+
+        barLegend.innerHTML =
+          barMode === "stacked"
+            ? `<span class="legend-item"><span class="legend-dot" style="background:#94a3b8;"></span>Total Invested</span>
+               <span class="legend-item"><span class="legend-dot" style="background:#059669;"></span>${showReal ? "Real Wealth Above Principal" : "Estimated Gains"} (colored by scheme)</span>`
+            : `<span class="legend-item"><span class="legend-dot" style="background:#0f4c81;"></span>Nominal Maturity (scheme color)</span>
+               <span class="legend-item"><span class="legend-dot" style="background:#0f172a;"></span>Today's Money (Inflation-Adjusted)</span>`;
+
+        PlankartaCharts.drawComparisonBarChart(barCanvas, barTooltip, {
+          bars,
+          mode: barMode,
+        });
+
+        // Side-by-side Table
+        tableBody.innerHTML = cmp.results
+          .map((s) => {
+            const flagHtml = s.flags
+              .map((f) => `<div style="margin-top:4px;"><span class="badge badge-amber">${f}</span></div>`)
+              .join("");
+            const realColor = s.realAnnualizedPct >= 0 ? "var(--green-700)" : "#b91c1c";
+            return `
+              <tr>
+                <td>
+                  <strong style="color:${s.color};">${s.name}</strong>
+                  ${flagHtml}
+                </td>
+                <td class="num">
+                  <strong>${s.ratePct.toFixed(1)}%</strong><br />
+                  <span class="hint" style="color:${realColor};">Real: ${s.realAnnualizedPct >= 0 ? "+" : ""}${s.realAnnualizedPct.toFixed(2)}%</span>
+                </td>
+                <td class="num">${PlankartaFinance.formatINR(s.totalInvested)}</td>
+                <td class="num"><strong>${PlankartaFinance.formatINR(s.nominalMaturity)}</strong></td>
+                <td class="num" style="color:var(--blue-900);"><strong>${PlankartaFinance.formatINR(s.realMaturity)}</strong></td>
+                <td class="num" style="color:var(--green-700);">${PlankartaFinance.formatINR(s.nominalGain)}</td>
+                <td style="font-size:0.82rem;color:var(--text-muted);min-width:220px;">
+                  <strong>Lock-in:</strong> ${s.lockIn}<br />
+                  <strong>Risk:</strong> ${s.risk}<br />
+                  <strong>Tax:</strong> ${s.taxNote}
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      bindPresetClicks();
+      render();
+    })();
+  </script>
+</body>
+</html>
