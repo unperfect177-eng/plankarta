@@ -1,27 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-  <title id="title">PlanKarta</title>
-  <desc id="desc">Circular navy and green financial planning icon with calculator and rising chart.</desc>
-  <defs>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f4c81"/>
-      <stop offset="1" stop-color="#059669"/>
-    </linearGradient>
-    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f4c81"/>
-      <stop offset="1" stop-color="#059669"/>
-    </linearGradient>
-  </defs>
-  <circle cx="64" cy="64" r="59" fill="#fff" stroke="url(#ring)" stroke-width="5"/>
-  <rect x="31" y="23" width="66" height="82" rx="12" fill="url(#screen)"/>
-  <rect x="39" y="31" width="50" height="30" rx="5" fill="#fff" opacity=".98"/>
-  <path d="M43 53 54 44l9 6 16-13 7-6" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M78 31h8v8" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#fff">
-    <rect x="40" y="68" width="13" height="12" rx="3"/><rect x="58" y="68" width="13" height="12" rx="3"/><rect x="76" y="68" width="13" height="12" rx="3"/>
-    <rect x="40" y="85" width="13" height="12" rx="3"/><rect x="58" y="85" width="13" height="12" rx="3"/><rect x="76" y="85" width="13" height="12" rx="3"/>
-  </g>
-  <g fill="#0f4c81" font-family="Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle">
-    <text x="46.5" y="77">+</text><text x="64.5" y="77">%</text><text x="82.5" y="77">↗</text>
-    <text x="46.5" y="94">−</text><text x="64.5" y="94">=</text><text x="82.5" y="94">₹</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-labelledby="title">
+  <title id="title">PlanKarta Financial Calculator Logo</title>
+  <rect width="40" height="40" rx="6" fill="transparent"/>
+  <rect x="6" y="4" width="20" height="32" rx="3.5" fill="#0B1B3D" stroke="#0B1B3D" stroke-width="1.5"/>
+  <rect x="8.5" y="6.5" width="15" height="10" rx="1.5" fill="#FFFFFF"/>
+  <rect x="9.5" y="19" width="3" height="3" rx="0.8" fill="#FFFFFF"/>
+  <rect x="14" y="19" width="3" height="3" rx="0.8" fill="#FFFFFF"/>
+  <rect x="9.5" y="23.5" width="3" height="3" rx="0.8" fill="#FFFFFF"/>
+  <rect x="14" y="23.5" width="3" height="3" rx="0.8" fill="#10B981"/>
+  <rect x="9.5" y="28" width="7.5" height="3" rx="0.8" fill="#0091FF"/>
+  <path d="M11 25 L18 20 L18 34 L11 36 Z" fill="#0077E6" stroke="#0B1B3D" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M18 20 L25 24 L25 32 L18 34 Z" fill="#0091FF" stroke="#0B1B3D" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M25 24 L33 19 L33 29 L25 32 Z" fill="#10B981" stroke="#0B1B3D" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M10 13 L14 9 L18 11 L24 6" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="24 6, 20.5 5.5, 25 4.5, 24.5 9" fill="#10B981"/>
 </svg>
