@@ -75,11 +75,10 @@
           Want to see how inflation changes your target? Test a quick goal right here:
         </p>
         <div class="form-group">
-          <div class="form-label-row">
-            <label for="quick-target">I need (in today's money)</label>
-            <span class="hint num" id="quick-target-label">₹25,00,000</span>
-          </div>
-          <input type="range" id="quick-target" min="500000" max="20000000" step="100000" value="2500000" />
+          <label for="quick-target-number">I need (in today's money)</label>
+          <input type="number" id="quick-target-number" min="500000" max="20000000" step="1" value="2500000" inputmode="numeric" aria-describedby="quick-target-hint" />
+          <input type="range" id="quick-target" min="500000" max="20000000" step="100000" value="2500000" aria-label="Adjust your target amount" />
+          <span class="hint" id="quick-target-hint">Enter an amount from ₹5 lakh to ₹2 crore, or use the slider.</span>
         </div>
         <div class="grid-2" style="gap:0.75rem;margin-bottom:0.9rem;">
           <div class="form-group" style="margin:0;">
@@ -239,17 +238,16 @@
   <script>
     (function () {
       const targetEl = document.getElementById("quick-target");
-      const targetLabel = document.getElementById("quick-target-label");
+      const targetNumberEl = document.getElementById("quick-target-number");
       const yearsEl = document.getElementById("quick-years");
       const rateEl = document.getElementById("quick-rate");
       const monthlyOut = document.getElementById("quick-monthly-out");
       const inflatedOut = document.getElementById("quick-inflated-out");
 
-      function updateQuick() {
-        const target = Number(targetEl.value) || 2500000;
+      function updateQuick(targetValue) {
+        const target = Number(targetValue ?? targetNumberEl.value) || 2500000;
         const years = Number(yearsEl.value) || 10;
         const rate = Number(rateEl.value) || 12;
-        targetLabel.textContent = PlankartaFinance.formatINR(target);
 
         const res = PlankartaFinance.calculateGoalPlan({
           targetAmount: target,
@@ -263,7 +261,27 @@
         inflatedOut.textContent = `Future inflated target: ${PlankartaFinance.formatINR(res.nominalTarget)}`;
       }
 
-      [targetEl, yearsEl, rateEl].forEach((el) => el.addEventListener("input", updateQuick));
+      targetEl.addEventListener("input", () => {
+        targetNumberEl.value = targetEl.value;
+        updateQuick(targetEl.value);
+      });
+
+      targetNumberEl.addEventListener("input", () => {
+        const value = Number(targetNumberEl.value);
+        if (targetNumberEl.value !== "" && Number.isFinite(value) && value >= 500000 && value <= 20000000) {
+          targetEl.value = value;
+          updateQuick(value);
+        }
+      });
+
+      targetNumberEl.addEventListener("change", () => {
+        const value = Math.min(20000000, Math.max(500000, Number(targetNumberEl.value) || 2500000));
+        targetNumberEl.value = value;
+        targetEl.value = value;
+        updateQuick(value);
+      });
+
+      [yearsEl, rateEl].forEach((el) => el.addEventListener("input", () => updateQuick()));
       updateQuick();
     })();
   </script>
