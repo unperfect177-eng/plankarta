@@ -119,13 +119,18 @@ a:hover {
   text-decoration: none;
 }
 
+.brand-picture {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
 .brand-logo {
   display: block;
   width: 44px;
   height: 44px;
   max-width: none;
   object-fit: contain;
-  border-radius: 50%;
   flex: 0 0 44px;
 }
 
