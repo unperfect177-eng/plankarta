@@ -14,3 +14,5 @@ deployment:
     - /bin/cp -f sitemap.xml $DEPLOYPATH
     - /bin/cp -Rf assets $DEPLOYPATH
     - /bin/cp -Rf guides $DEPLOYPATH
+    - /bin/cp -f favicon.png $DEPLOYPATH
+    - /bin/cp -f favicon.svg $DEPLOYPATH
