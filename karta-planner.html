@@ -40,7 +40,7 @@
 <div class="form-group"><label for="kp-em-months">Emergency fund target</label><select id="kp-em-months"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select></div>
 <div class="form-group"><label for="kp-med-months">Medical reserve target</label><select id="kp-med-months"><option value="1">1 month</option><option value="2" selected>2 months</option><option value="3">3 months</option><option value="4">4 months</option></select></div>
 <div class="form-group"><label for="kp-years">Projection period (years)</label><input id="kp-years" type="number" min="1" max="40" value="10"></div>
-<div class="form-group"><label for="kp-return">Illustrative annual return (%)</label><input id="kp-return" type="number" min="0" max="30" step=".5" value="8"></div>
+
 </div>
 <p class="kp-note">Emergency and medical reserves are separate safety goals. They are not counted as investment returns.</p>
 </section>
@@ -57,18 +57,18 @@
 <h2 style="font-size:1.15rem">3. Split your monthly savings into five segments</h2>
 <p class="kp-note">Illustrative starting split only. Change each percentage to match your own plan. Percentages must total 100%. Emergency and medical reserves should be funded separately before taking investment risk.</p>
 <div class="kp-allocation" id="kp-assets">
-<div class="kp-asset"><label for="kp-gold">Gold (%)</label><input id="kp-gold" type="number" min="0" max="100" value="10"></div>
-<div class="kp-asset"><label for="kp-lic">LIC (%)</label><input id="kp-lic" type="number" min="0" max="100" value="15"></div>
-<div class="kp-asset"><label for="kp-ppf">PPF (%)</label><input id="kp-ppf" type="number" min="0" max="100" value="25"></div>
-<div class="kp-asset"><label for="kp-nps">NPS (%)</label><input id="kp-nps" type="number" min="0" max="100" value="20"></div>
-<div class="kp-asset"><label for="kp-mf">Mutual Funds (%)</label><input id="kp-mf" type="number" min="0" max="100" value="30"></div>
+<div class="kp-asset"><label for="kp-gold">Gold allocation (%)</label><input id="kp-gold" type="number" min="0" max="100" value="10"><label for="kp-gold-rate">Illustrative return (%/yr)</label><input id="kp-gold-rate" type="number" min="0" max="30" step=".5" value="7"></div>
+<div class="kp-asset"><label for="kp-lic">LIC allocation (%)</label><input id="kp-lic" type="number" min="0" max="100" value="15"><label for="kp-lic-rate">Illustrative return (%/yr)</label><input id="kp-lic-rate" type="number" min="0" max="30" step=".5" value="5"></div>
+<div class="kp-asset"><label for="kp-ppf">PPF allocation (%)</label><input id="kp-ppf" type="number" min="0" max="100" value="25"><label for="kp-ppf-rate">Illustrative return (%/yr)</label><input id="kp-ppf-rate" type="number" min="0" max="30" step=".1" value="7.1"></div>
+<div class="kp-asset"><label for="kp-nps">NPS allocation (%)</label><input id="kp-nps" type="number" min="0" max="100" value="20"><label for="kp-nps-rate">Illustrative return (%/yr)</label><input id="kp-nps-rate" type="number" min="0" max="30" step=".5" value="9"></div>
+<div class="kp-asset"><label for="kp-mf">Mutual Funds allocation (%)</label><input id="kp-mf" type="number" min="0" max="100" value="30"><label for="kp-mf-rate">Illustrative return (%/yr)</label><input id="kp-mf-rate" type="number" min="0" max="30" step=".5" value="10"></div>
 </div>
 <p><strong>Allocation total: <span id="kp-total-pct">100%</span></strong> <span id="kp-pct-warning" class="kp-note" aria-live="polite"></span></p>
 <div id="kp-split" class="table-wrap"><table><thead><tr><th>Segment</th><th>Share</th><th>Monthly amount</th><th>Assumed return / year</th><th>Projected value</th></tr></thead><tbody id="kp-split-body"></tbody></table></div>
 </section>
 <section class="card" style="margin-bottom:1.1rem">
 <h2 style="font-size:1.15rem">4. Potential investment growth</h2>
-<p class="kp-note">This chart assumes monthly contributions and one constant illustrative return rate for all five segments. Actual products have different risks, costs, tax rules, liquidity and returns. It is not a forecast or guarantee.</p>
+<p class="kp-note">Each segment has its own editable illustrative annual return assumption and a separate growth line. These figures are hypothetical, not guaranteed or a forecast. Actual LIC policy benefits, PPF rates, NPS returns, gold prices and mutual fund returns vary by product and over time.</p>
 <canvas id="kp-chart" class="kp-chart" role="img" aria-label="Illustrative investment growth chart"></canvas>
 <div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
 <div class="kpi-box"><div class="kpi-label">Total money invested</div><div class="kpi-value num" id="kp-invested">₹0</div></div>
@@ -90,43 +90,47 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const ids=["kp-income","kp-save","kp-expenses","kp-existing","kp-med-existing","kp-em-months","kp-med-months","kp-years","kp-return","kp-gold","kp-lic","kp-ppf","kp-nps","kp-mf"];
+const ids=["kp-income","kp-save","kp-expenses","kp-existing","kp-med-existing","kp-em-months","kp-med-months","kp-years","kp-gold","kp-lic","kp-ppf","kp-nps","kp-mf","kp-gold-rate","kp-lic-rate","kp-ppf-rate","kp-nps-rate","kp-mf-rate"];
 const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Math.max(0,Math.round(n)));
 const val=id=>Math.max(0,Number($(id).value)||0);
-const assets=[["Gold","kp-gold"],["LIC","kp-lic"],["PPF","kp-ppf"],["NPS","kp-nps"],["Mutual Funds","kp-mf"]];
+const assets=[["Gold","kp-gold","kp-gold-rate"],["LIC","kp-lic","kp-lic-rate"],["PPF","kp-ppf","kp-ppf-rate"],["NPS","kp-nps","kp-nps-rate"],["Mutual Funds","kp-mf","kp-mf-rate"]];
 let latest=null;
 function calc(){
 const income=val("kp-income"),save=val("kp-save"),expense=val("kp-expenses"),emTarget=expense*val("kp-em-months"),medTarget=expense*val("kp-med-months");
 const emGap=Math.max(0,emTarget-val("kp-existing")),medGap=Math.max(0,medTarget-val("kp-med-existing"));
-const pct=assets.map(a=>val(a[1])),pctTotal=pct.reduce((a,b)=>a+b,0),years=Math.max(1,Math.min(40,Math.round(val("kp-years")||1))),rate=Math.min(30,val("kp-return"))/100;
+const pct=assets.map(a=>val(a[1])),rates=assets.map(a=>Math.min(30,val(a[2]))/100),pctTotal=pct.reduce((a,b)=>a+b,0),years=Math.max(1,Math.min(40,Math.round(val("kp-years")||1)));
 $("kp-em-target").textContent=fmt(emTarget);$("kp-med-target").textContent=fmt(medTarget);
 $("kp-em-gap").textContent="Still needed: "+fmt(emGap);$("kp-med-gap").textContent="Still needed: "+fmt(medGap);
-$("kp-safety-note").textContent=emGap+medGap===0?"Your two safety targets are covered based on the amounts entered. Review them when your circumstances change.":"Combined remaining safety-fund gap: "+fmt(emGap+medGap)+". Consider directing savings to these accessible reserves before investing for long-term growth.";
+$("kp-safety-note").textContent=emGap+medGap===0?"Your two safety targets are covered based on the amounts entered. Review them when your circumstances change.":"Combined remaining safety-fund gap: "+fmt(emGap+medGap)+". Consider directing savings to these accessible reserves before taking long-term investment risk.";
 $("kp-total-pct").textContent=pctTotal+"%";$("kp-pct-warning").textContent=pctTotal===100?"":" — Adjust the percentages to total exactly 100% before using the split or downloads.";
-const valid=pctTotal===100,n=years*12,monthly=valid?save:0,mr=rate/12;
-const future=mr===0?monthly*n:monthly*((Math.pow(1+mr,n)-1)/mr)*(1+mr),invested=monthly*n,gain=Math.max(0,future-invested);
+const valid=pctTotal===100,n=years*12;
+const projections=assets.map((a,i)=>{const monthly=valid?save*pct[i]/100:0,r=rates[i]/12,future=r===0?monthly*n:monthly*((Math.pow(1+r,n)-1)/r)*(1+r);return{name:a[0],pct:pct[i],monthly,rate:rates[i]*100,future,invested:monthly*n}});
+const invested=projections.reduce((s,a)=>s+a.invested,0),future=projections.reduce((s,a)=>s+a.future,0),gain=Math.max(0,future-invested);
 const tbody=$("kp-split-body");tbody.innerHTML="";
-assets.forEach((a,i)=>{const tr=document.createElement("tr"),amount=valid?save*pct[i]/100:0;[a[0],pct[i]+"%",fmt(amount),rate*100+"%",fmt(amount===0?0:(rate/12===0?amount*n:amount*((Math.pow(1+mr,n)-1)/mr)*(1+mr)))].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
+projections.forEach(a=>{const tr=document.createElement("tr");[a.name,a.pct+"%",fmt(a.monthly),a.rate.toFixed(1)+"%",fmt(a.future)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
 $("kp-invested").textContent=fmt(invested);$("kp-gain").textContent=valid?fmt(gain):"Fix allocation";$("kp-future").textContent=valid?fmt(future):"Fix allocation";
-$("kp-growth-summary").textContent=valid?"Over "+years+" years, you contribute "+fmt(invested)+". The estimated growth is "+fmt(gain)+", giving a projected total corpus of "+fmt(future)+".":"Set the five allocation percentages to exactly 100% to calculate your invested amount, gain and projected corpus.";
-const schedule=[];for(let y=0;y<=years;y++){const months=y*12,v=mr===0?monthly*months:monthly*((Math.pow(1+mr,months)-1)/mr)*(1+mr);schedule.push({year:y,invested:monthly*months,value:v})}
+$("kp-growth-summary").textContent=valid?"Over "+years+" years, total contributions are "+fmt(invested)+". Estimated investment growth is "+fmt(gain)+", giving a projected combined corpus of "+fmt(future)+".":"Set the five allocation percentages to exactly 100% to calculate your total invested amount, estimated gain and projected corpus.";
+const schedule=[];for(let y=0;y<=years;y++){const months=y*12,series=assets.map((a,i)=>{const m=valid?save*pct[i]/100:0,r=rates[i]/12,v=r===0?m*months:m*((Math.pow(1+r,months)-1)/r)*(1+r);return{name:a[0],value:v,invested:m*months}});schedule.push({year:y,series,invested:series.reduce((s,a)=>s+a.invested,0),value:series.reduce((s,a)=>s+a.value,0)})}
 draw(schedule);
-latest={income,save,expense,emTarget,medTarget,emGap,medGap,pctTotal,valid,years,rate,schedule,assets:assets.map((a,i)=>({name:a[0],pct:pct[i],monthly:valid?save*pct[i]/100:0,rate:rate*100}))};
+latest={income,save,expense,emTarget,medTarget,emGap,medGap,pctTotal,valid,years,schedule,assets:projections};
 }
 function draw(data){
-const canvas=$("kp-chart"),w=canvas.clientWidth||600,h=canvas.clientHeight||300,dpr=Math.min(devicePixelRatio||1,2);
+const canvas=$("kp-chart"),w=canvas.clientWidth||600,h=canvas.clientHeight||310,dpr=Math.min(devicePixelRatio||1,2);
 canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-const pad={l:76,r:18,t:18,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,max=Math.max(1,...data.map(x=>x.value))*1.08;
-ctx.font="12px Arial";ctx.textAlign="right";ctx.textBaseline="middle";
-for(let i=0;i<=4;i++){const y=pad.t+ph-i*ph/4;ctx.strokeStyle="#e2e8f0";ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillStyle="#64748b";ctx.fillText(short(max*i/4),pad.l-8,y)}
-ctx.textAlign="center";ctx.textBaseline="top";data.forEach((d,i)=>{if(i===0||i===data.length-1||i%Math.max(1,Math.ceil(data.length/8))===0)ctx.fillText("Yr "+d.year,pad.l+(i/(data.length-1||1))*pw,pad.t+ph+10)});
-ctx.beginPath();data.forEach((d,i)=>{const x=pad.l+(i/(data.length-1||1))*pw,y=pad.t+ph-(d.value/max)*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#0f766e";ctx.lineWidth=3;ctx.stroke();
+const colors=["#b7791f","#64748b","#0f766e","#7c3aed","#2563eb"],pad={l:78,r:14,t:16,b:60},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+const max=Math.max(1,...data.flatMap(d=>d.series.map(s=>s.value)))*1.08;
+ctx.font="11px Arial";ctx.textAlign="right";ctx.textBaseline="middle";
+for(let i=0;i<=4;i++){const y=pad.t+ph-i*ph/4;ctx.strokeStyle="#e2e8f0";ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillStyle="#64748b";ctx.fillText(short(max*i/4),pad.l-7,y)}
+ctx.textAlign="center";ctx.textBaseline="top";data.forEach((d,i)=>{if(i===0||i===data.length-1||i%Math.max(1,Math.ceil(data.length/8))===0)ctx.fillText("Yr "+d.year,pad.l+(i/(data.length-1||1))*pw,pad.t+ph+7)});
+assets.forEach((a,si)=>{ctx.beginPath();data.forEach((d,i)=>{const x=pad.l+(i/(data.length-1||1))*pw,y=pad.t+ph-(d.series[si].value/max)*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=colors[si];ctx.lineWidth=2.5;ctx.stroke()});
+ctx.font="11px Arial";ctx.textAlign="left";ctx.textBaseline="middle";let x=pad.l,y=pad.t+ph+39;
+assets.forEach((a,i)=>{const label=a[0],tw=ctx.measureText(label).width;if(x+tw+22>w-8){x=pad.l;y+=16}ctx.fillStyle=colors[i];ctx.fillRect(x,y-4,9,9);ctx.fillStyle="#475569";ctx.fillText(label,x+13,y);x+=tw+34});
 }
 
 function short(n){if(n>=1e7)return "₹"+(n/1e7).toFixed(1)+"Cr";if(n>=1e5)return "₹"+(n/1e5).toFixed(1)+"L";if(n>=1e3)return "₹"+(n/1e3).toFixed(0)+"K";return "₹"+Math.round(n)}
 function csv(){
 if(!latest.valid){alert("Please adjust your five allocation percentages to total exactly 100%.");return}
-const rows=[["PLANKARTA KARTA PLANNER — PERSONAL ROADMAP"],["Monthly income",latest.income],["Planned monthly savings",latest.save],["Essential monthly expenses",latest.expense],["General emergency fund target",latest.emTarget],["Medical reserve target",latest.medTarget],["Emergency gap",latest.emGap],["Medical reserve gap",latest.medGap],[],["Allocation","Share (%)","Monthly amount (INR)"],...latest.assets.map(a=>[a.name,a.pct,a.monthly]),[],["Years",latest.years],["Total invested (INR)",Math.round(latest.schedule.at(-1).invested)],["Estimated gain (INR)",Math.round(latest.schedule.at(-1).value-latest.schedule.at(-1).invested)],["Projected total corpus (INR)",Math.round(latest.schedule.at(-1).value)],[],["Year","Total contributions (INR)","Estimated gain (INR)","Projected corpus (INR)"],...latest.schedule.map(s=>[s.year,Math.round(s.invested),Math.round(s.value-s.invested),Math.round(s.value)])];
+const rows=[["PLANKARTA KARTA PLANNER — PERSONAL ROADMAP"],["Monthly income",latest.income],["Planned monthly savings",latest.save],["Essential monthly expenses",latest.expense],["General emergency fund target",latest.emTarget],["Medical reserve target",latest.medTarget],["Emergency gap",latest.emGap],["Medical reserve gap",latest.medGap],[],["Investment","Allocation (%)","Monthly amount (INR)","Illustrative annual return (%)","Projected value after selected years (INR)"],...latest.assets.map(a=>[a.name,a.pct,a.monthly,a.rate,Math.round(a.future)]),[],["Years",latest.years],["Total invested (INR)",Math.round(latest.schedule.at(-1).invested)],["Estimated gain (INR)",Math.round(latest.schedule.at(-1).value-latest.schedule.at(-1).invested)],["Projected total corpus (INR)",Math.round(latest.schedule.at(-1).value)],[],["Year","Investment","Contributions (INR)","Projected value (INR)"],...latest.schedule.flatMap(s=>s.series.map(a=>[s.year,a.name,Math.round(a.invested),Math.round(a.value)]))];
 const text=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
 const blob=new Blob(["\uFEFF"+text],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="PlanKarta-personal-roadmap.csv";a.click();URL.revokeObjectURL(url);
 }
