@@ -90,8 +90,14 @@
             <input type="number" id="quick-rate" min="1" max="25" step="0.5" value="12" />
           </div>
         </div>
+        <div class="form-group">
+          <label for="quick-inflation-number">Expected Inflation (% per year)</label>
+          <input type="number" id="quick-inflation-number" min="0" max="12" step="0.1" value="6" inputmode="decimal" aria-describedby="quick-inflation-hint" />
+          <input type="range" id="quick-inflation" min="0" max="12" step="0.1" value="6" aria-label="Adjust expected annual inflation from 0 to 12 percent" />
+          <span class="hint" id="quick-inflation-hint">Choose any inflation rate from 0% to 12%.</span>
+        </div>
         <div class="kpi-box primary" style="margin-bottom:0.75rem;">
-          <div class="kpi-label">Monthly Investment Needed (at 6% inflation)</div>
+          <div class="kpi-label" id="quick-monthly-label">Monthly Investment Needed (at 6% inflation)</div>
           <div class="kpi-value num" id="quick-monthly-out">₹19,296 / mo</div>
           <div class="kpi-sub num" id="quick-inflated-out">Future inflated target: ₹44,77,119</div>
         </div>
@@ -241,6 +247,9 @@
       const targetNumberEl = document.getElementById("quick-target-number");
       const yearsEl = document.getElementById("quick-years");
       const rateEl = document.getElementById("quick-rate");
+      const inflationEl = document.getElementById("quick-inflation");
+      const inflationNumberEl = document.getElementById("quick-inflation-number");
+      const monthlyLabel = document.getElementById("quick-monthly-label");
       const monthlyOut = document.getElementById("quick-monthly-out");
       const inflatedOut = document.getElementById("quick-inflated-out");
 
@@ -248,15 +257,17 @@
         const target = Number(targetValue ?? targetNumberEl.value) || 2500000;
         const years = Number(yearsEl.value) || 10;
         const rate = Number(rateEl.value) || 12;
+        const inflation = Math.min(12, Math.max(0, Number(inflationNumberEl.value) || 0));
 
         const res = PlankartaFinance.calculateGoalPlan({
           targetAmount: target,
           years,
           annualReturnPct: rate,
-          inflationPct: 6,
+          inflationPct: inflation,
           targetInTodaysMoney: true,
         });
 
+        monthlyLabel.textContent = `Monthly Investment Needed (at ${inflation.toFixed(1)}% inflation)`;
         monthlyOut.textContent = `${PlankartaFinance.formatINR(res.monthlyRequired)} / mo`;
         inflatedOut.textContent = `Future inflated target: ${PlankartaFinance.formatINR(res.nominalTarget)}`;
       }
@@ -279,6 +290,26 @@
         targetNumberEl.value = value;
         targetEl.value = value;
         updateQuick(value);
+      });
+
+      inflationEl.addEventListener("input", () => {
+        inflationNumberEl.value = inflationEl.value;
+        updateQuick();
+      });
+
+      inflationNumberEl.addEventListener("input", () => {
+        const value = Number(inflationNumberEl.value);
+        if (inflationNumberEl.value !== "" && Number.isFinite(value) && value >= 0 && value <= 12) {
+          inflationEl.value = value;
+          updateQuick();
+        }
+      });
+
+      inflationNumberEl.addEventListener("change", () => {
+        const value = Math.min(12, Math.max(0, Number(inflationNumberEl.value) || 0));
+        inflationNumberEl.value = value;
+        inflationEl.value = value;
+        updateQuick();
       });
 
       [yearsEl, rateEl].forEach((el) => el.addEventListener("input", () => updateQuick()));
