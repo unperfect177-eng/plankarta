@@ -4,6 +4,7 @@ deployment:
     - export DEPLOYPATH=/home/$USER/public_html/
     - /bin/cp -f index.html $DEPLOYPATH
     - /bin/cp -f goal-planner.html $DEPLOYPATH
+    - /bin/cp -f karta-planner.html $DEPLOYPATH
     - /bin/cp -f scheme-comparison.html $DEPLOYPATH
     - /bin/cp -f about.html $DEPLOYPATH
     - /bin/cp -f contact.html $DEPLOYPATH
