@@ -64,16 +64,18 @@
 <div class="kp-asset"><label for="kp-mf">Mutual Funds (%)</label><input id="kp-mf" type="number" min="0" max="100" value="30"></div>
 </div>
 <p><strong>Allocation total: <span id="kp-total-pct">100%</span></strong> <span id="kp-pct-warning" class="kp-note" aria-live="polite"></span></p>
-<div id="kp-split" class="table-wrap"><table><thead><tr><th>Segment</th><th>Share</th><th>Monthly amount</th></tr></thead><tbody id="kp-split-body"></tbody></table></div>
+<div id="kp-split" class="table-wrap"><table><thead><tr><th>Segment</th><th>Share</th><th>Monthly amount</th><th>Assumed return / year</th><th>Projected value</th></tr></thead><tbody id="kp-split-body"></tbody></table></div>
 </section>
 <section class="card" style="margin-bottom:1.1rem">
 <h2 style="font-size:1.15rem">4. Potential investment growth</h2>
 <p class="kp-note">This chart assumes monthly contributions and one constant illustrative return rate for all five segments. Actual products have different risks, costs, tax rules, liquidity and returns. It is not a forecast or guarantee.</p>
 <canvas id="kp-chart" class="kp-chart" role="img" aria-label="Illustrative investment growth chart"></canvas>
 <div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-<div class="kpi-box"><div class="kpi-label">Total contributions</div><div class="kpi-value num" id="kp-invested">₹0</div></div>
-<div class="kpi-box primary"><div class="kpi-label">Illustrative future value</div><div class="kpi-value num" id="kp-future">₹0</div></div>
+<div class="kpi-box"><div class="kpi-label">Total money invested</div><div class="kpi-value num" id="kp-invested">₹0</div></div>
+<div class="kpi-box"><div class="kpi-label">Estimated investment gain</div><div class="kpi-value num" id="kp-gain">₹0</div></div>
+<div class="kpi-box primary" style="grid-column:1/-1"><div class="kpi-label">Total projected corpus after selected years</div><div class="kpi-value num" id="kp-future">₹0</div></div>
 </div>
+<p class="kp-note" id="kp-growth-summary" aria-live="polite">Your projected corpus is the total amount invested plus estimated growth.</p>
 </section>
 <section class="card">
 <h2 style="font-size:1.15rem">5. Your downloadable roadmap</h2>
@@ -101,14 +103,15 @@ $("kp-em-target").textContent=fmt(emTarget);$("kp-med-target").textContent=fmt(m
 $("kp-em-gap").textContent="Still needed: "+fmt(emGap);$("kp-med-gap").textContent="Still needed: "+fmt(medGap);
 $("kp-safety-note").textContent=emGap+medGap===0?"Your two safety targets are covered based on the amounts entered. Review them when your circumstances change.":"Combined remaining safety-fund gap: "+fmt(emGap+medGap)+". Consider directing savings to these accessible reserves before investing for long-term growth.";
 $("kp-total-pct").textContent=pctTotal+"%";$("kp-pct-warning").textContent=pctTotal===100?"":" — Adjust the percentages to total exactly 100% before using the split or downloads.";
-const valid=pctTotal===100;
+const valid=pctTotal===100,n=years*12,monthly=valid?save:0,mr=rate/12;
+const future=mr===0?monthly*n:monthly*((Math.pow(1+mr,n)-1)/mr)*(1+mr),invested=monthly*n,gain=Math.max(0,future-invested);
 const tbody=$("kp-split-body");tbody.innerHTML="";
-assets.forEach((a,i)=>{const tr=document.createElement("tr");const amount=valid?save*pct[i]/100:0;[a[0],pct[i]+"%",fmt(amount)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
-const monthly=valid?save:0,n=years*12,mr=rate/12,future=mr===0?monthly*n:monthly*((Math.pow(1+mr,n)-1)/mr)*(1+mr),invested=monthly*n;
-$("kp-invested").textContent=fmt(invested);$("kp-future").textContent=valid?fmt(future):"Fix allocation";
-const schedule=[];for(let y=0;y<=years;y++){const months=y*12;const v=mr===0?monthly*months:monthly*((Math.pow(1+mr,months)-1)/mr)*(1+mr);schedule.push({year:y,invested:monthly*months,value:v})}
+assets.forEach((a,i)=>{const tr=document.createElement("tr"),amount=valid?save*pct[i]/100:0;[a[0],pct[i]+"%",fmt(amount),rate*100+"%",fmt(amount===0?0:(rate/12===0?amount*n:amount*((Math.pow(1+mr,n)-1)/mr)*(1+mr)))].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
+$("kp-invested").textContent=fmt(invested);$("kp-gain").textContent=valid?fmt(gain):"Fix allocation";$("kp-future").textContent=valid?fmt(future):"Fix allocation";
+$("kp-growth-summary").textContent=valid?"Over "+years+" years, you contribute "+fmt(invested)+". The estimated growth is "+fmt(gain)+", giving a projected total corpus of "+fmt(future)+".":"Set the five allocation percentages to exactly 100% to calculate your invested amount, gain and projected corpus.";
+const schedule=[];for(let y=0;y<=years;y++){const months=y*12,v=mr===0?monthly*months:monthly*((Math.pow(1+mr,months)-1)/mr)*(1+mr);schedule.push({year:y,invested:monthly*months,value:v})}
 draw(schedule);
-latest={income,save,expense,emTarget,medTarget,emGap,medGap,pctTotal,valid,years,rate,schedule,assets:assets.map((a,i)=>({name:a[0],pct:pct[i],monthly:valid?save*pct[i]/100:0}))};
+latest={income,save,expense,emTarget,medTarget,emGap,medGap,pctTotal,valid,years,rate,schedule,assets:assets.map((a,i)=>({name:a[0],pct:pct[i],monthly:valid?save*pct[i]/100:0,rate:rate*100}))};
 }
 function draw(data){
 const canvas=$("kp-chart"),w=canvas.clientWidth||600,h=canvas.clientHeight||300,dpr=Math.min(devicePixelRatio||1,2);
@@ -119,10 +122,11 @@ for(let i=0;i<=4;i++){const y=pad.t+ph-i*ph/4;ctx.strokeStyle="#e2e8f0";ctx.begi
 ctx.textAlign="center";ctx.textBaseline="top";data.forEach((d,i)=>{if(i===0||i===data.length-1||i%Math.max(1,Math.ceil(data.length/8))===0)ctx.fillText("Yr "+d.year,pad.l+(i/(data.length-1||1))*pw,pad.t+ph+10)});
 ctx.beginPath();data.forEach((d,i)=>{const x=pad.l+(i/(data.length-1||1))*pw,y=pad.t+ph-(d.value/max)*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#0f766e";ctx.lineWidth=3;ctx.stroke();
 }
+
 function short(n){if(n>=1e7)return "₹"+(n/1e7).toFixed(1)+"Cr";if(n>=1e5)return "₹"+(n/1e5).toFixed(1)+"L";if(n>=1e3)return "₹"+(n/1e3).toFixed(0)+"K";return "₹"+Math.round(n)}
 function csv(){
 if(!latest.valid){alert("Please adjust your five allocation percentages to total exactly 100%.");return}
-const rows=[["PLANKARTA KARTA PLANNER — PERSONAL ROADMAP"],["Monthly income",latest.income],["Planned monthly savings",latest.save],["Essential monthly expenses",latest.expense],["General emergency fund target",latest.emTarget],["Medical reserve target",latest.medTarget],["Emergency gap",latest.emGap],["Medical reserve gap",latest.medGap],[],["Allocation","Share (%)","Monthly amount (INR)"],...latest.assets.map(a=>[a.name,a.pct,a.monthly]),[],["Year","Total contributions (INR)","Illustrative value (INR)"],...latest.schedule.map(s=>[s.year,Math.round(s.invested),Math.round(s.value)])];
+const rows=[["PLANKARTA KARTA PLANNER — PERSONAL ROADMAP"],["Monthly income",latest.income],["Planned monthly savings",latest.save],["Essential monthly expenses",latest.expense],["General emergency fund target",latest.emTarget],["Medical reserve target",latest.medTarget],["Emergency gap",latest.emGap],["Medical reserve gap",latest.medGap],[],["Allocation","Share (%)","Monthly amount (INR)"],...latest.assets.map(a=>[a.name,a.pct,a.monthly]),[],["Years",latest.years],["Total invested (INR)",Math.round(latest.schedule.at(-1).invested)],["Estimated gain (INR)",Math.round(latest.schedule.at(-1).value-latest.schedule.at(-1).invested)],["Projected total corpus (INR)",Math.round(latest.schedule.at(-1).value)],[],["Year","Total contributions (INR)","Estimated gain (INR)","Projected corpus (INR)"],...latest.schedule.map(s=>[s.year,Math.round(s.invested),Math.round(s.value-s.invested),Math.round(s.value)])];
 const text=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
 const blob=new Blob(["\uFEFF"+text],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="PlanKarta-personal-roadmap.csv";a.click();URL.revokeObjectURL(url);
 }
