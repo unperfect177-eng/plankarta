@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karta Planner — Your Monthly Financial Plan | PLANKARTA</title>
+<meta name="description" content="Create a personal monthly savings plan for emergency funds, medical reserves and long-term goals with an illustrative five-part allocation and downloadable roadmap.">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="stylesheet" href="assets/css/styles.css">
+<style>
+.kp-grid{display:grid;grid-template-columns:minmax(260px,0.85fr) minmax(0,1.5fr);gap:1.25rem;align-items:start}
+.kp-fields{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.kp-fields .form-group{margin:0}.kp-wide{grid-column:1/-1}
+.kp-allocation{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem}
+.kp-asset{border:1px solid var(--border);border-radius:var(--radius-md);padding:.8rem;min-width:0}
+.kp-asset label{font-weight:700;font-size:.9rem}.kp-asset input{margin-top:.4rem}
+.kp-chart{height:310px;width:100%;display:block}.kp-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.kp-note{font-size:.84rem;color:var(--text-muted)}
+@media(max-width:850px){.kp-grid{grid-template-columns:1fr}.kp-allocation{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.kp-fields{grid-template-columns:1fr}.kp-allocation{grid-template-columns:1fr 1fr}.kp-chart{height:260px}}
+@media print{.site-header,.site-footer,.kp-actions,.kp-input-panel{display:none!important}.kp-grid{display:block}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand" aria-label="PLANKARTA Home"><picture class="brand-picture"><source media="(max-width:600px)" srcset="assets/images/plankarta-round-logo.svg"><img src="assets/images/plankarta-desktop-logo.svg" alt="PlanKarta logo" class="brand-logo"></picture><span>PLANKARTA</span><span class="brand-tag">India Finance</span></a>
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="scheme-comparison.html">Scheme Comparison</a><a href="karta-planner.html" class="active">Karta Planner</a><a href="goal-planner.html">Goal Planner</a><a href="guides/index.html">Guides</a><a href="about.html">About</a>
+</nav></div></header>
+<div class="page-header"><div class="container"><div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Karta Planner</div>
+<h1>Your Personal Monthly Money Plan</h1><p class="lead" style="margin:0">Enter your income and monthly savings. Karta estimates safety-fund targets, divides your investment budget into five editable segments and projects possible growth.</p></div></div>
+<main class="container" style="padding:1.4rem 1rem 2.5rem">
+<div class="kp-grid">
+<section class="card kp-input-panel">
+<h2 style="font-size:1.15rem">1. Your details</h2>
+<div class="kp-fields">
+<div class="form-group"><label for="kp-income">Monthly take-home income (₹)</label><input id="kp-income" type="number" min="0" step="500" value="50000"></div>
+<div class="form-group"><label for="kp-save">Monthly amount you want to save (₹)</label><input id="kp-save" type="number" min="0" step="500" value="10000"></div>
+<div class="form-group kp-wide"><label for="kp-expenses">Essential monthly expenses (₹)</label><input id="kp-expenses" type="number" min="0" step="500" value="30000"><span class="hint">Rent, groceries, bills, transport, EMIs and other essentials.</span></div>
+<div class="form-group"><label for="kp-existing">Existing emergency savings (₹)</label><input id="kp-existing" type="number" min="0" step="1000" value="0"></div>
+<div class="form-group"><label for="kp-med-existing">Existing medical reserve (₹)</label><input id="kp-med-existing" type="number" min="0" step="1000" value="0"></div>
+<div class="form-group"><label for="kp-em-months">Emergency fund target</label><select id="kp-em-months"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select></div>
+<div class="form-group"><label for="kp-med-months">Medical reserve target</label><select id="kp-med-months"><option value="1">1 month</option><option value="2" selected>2 months</option><option value="3">3 months</option><option value="4">4 months</option></select></div>
+<div class="form-group"><label for="kp-years">Projection period (years)</label><input id="kp-years" type="number" min="1" max="40" value="10"></div>
+<div class="form-group"><label for="kp-return">Illustrative annual return (%)</label><input id="kp-return" type="number" min="0" max="30" step=".5" value="8"></div>
+</div>
+<p class="kp-note">Emergency and medical reserves are separate safety goals. They are not counted as investment returns.</p>
+</section>
+<div>
+<section class="card" style="margin-bottom:1.1rem">
+<h2 style="font-size:1.15rem">2. Your safety-fund targets</h2>
+<div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="kpi-box primary"><div class="kpi-label">General emergency target</div><div class="kpi-value num" id="kp-em-target">₹0</div><div class="kpi-sub" id="kp-em-gap">Still needed: ₹0</div></div>
+<div class="kpi-box emerald"><div class="kpi-label">Medical reserve target</div><div class="kpi-value num" id="kp-med-target">₹0</div><div class="kpi-sub" id="kp-med-gap">Still needed: ₹0</div></div>
+</div>
+<div class="info-box" id="kp-safety-note" aria-live="polite"></div>
+</section>
+<section class="card" style="margin-bottom:1.1rem">
+<h2 style="font-size:1.15rem">3. Split your monthly savings into five segments</h2>
+<p class="kp-note">Illustrative starting split only. Change each percentage to match your own plan. Percentages must total 100%. Emergency and medical reserves should be funded separately before taking investment risk.</p>
+<div class="kp-allocation" id="kp-assets">
+<div class="kp-asset"><label for="kp-gold">Gold (%)</label><input id="kp-gold" type="number" min="0" max="100" value="10"></div>
+<div class="kp-asset"><label for="kp-lic">LIC (%)</label><input id="kp-lic" type="number" min="0" max="100" value="15"></div>
+<div class="kp-asset"><label for="kp-ppf">PPF (%)</label><input id="kp-ppf" type="number" min="0" max="100" value="25"></div>
+<div class="kp-asset"><label for="kp-nps">NPS (%)</label><input id="kp-nps" type="number" min="0" max="100" value="20"></div>
+<div class="kp-asset"><label for="kp-mf">Mutual Funds (%)</label><input id="kp-mf" type="number" min="0" max="100" value="30"></div>
+</div>
+<p><strong>Allocation total: <span id="kp-total-pct">100%</span></strong> <span id="kp-pct-warning" class="kp-note" aria-live="polite"></span></p>
+<div id="kp-split" class="table-wrap"><table><thead><tr><th>Segment</th><th>Share</th><th>Monthly amount</th></tr></thead><tbody id="kp-split-body"></tbody></table></div>
+</section>
+<section class="card" style="margin-bottom:1.1rem">
+<h2 style="font-size:1.15rem">4. Potential investment growth</h2>
+<p class="kp-note">This chart assumes monthly contributions and one constant illustrative return rate for all five segments. Actual products have different risks, costs, tax rules, liquidity and returns. It is not a forecast or guarantee.</p>
+<canvas id="kp-chart" class="kp-chart" role="img" aria-label="Illustrative investment growth chart"></canvas>
+<div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="kpi-box"><div class="kpi-label">Total contributions</div><div class="kpi-value num" id="kp-invested">₹0</div></div>
+<div class="kpi-box primary"><div class="kpi-label">Illustrative future value</div><div class="kpi-value num" id="kp-future">₹0</div></div>
+</div>
+</section>
+<section class="card">
+<h2 style="font-size:1.15rem">5. Your downloadable roadmap</h2>
+<p class="kp-note">Download your inputs, savings targets, allocation and year-by-year illustration. The PDF option opens your browser's print dialog; choose “Save as PDF”.</p>
+<div class="kp-actions"><button type="button" class="btn btn-primary" id="kp-csv">Download Excel-compatible CSV</button><button type="button" class="btn btn-secondary" id="kp-pdf">Download / Save PDF</button></div>
+</section>
+</div></div>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-bottom" style="border-top:0;padding-top:0"><span>&copy; 2026 PLANKARTA. Educational projections only.</span><span><a href="contact.html">Contact</a> &bull; <a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="disclaimer.html">Disclaimer</a></span></div></div></footer>
+<script src="assets/js/site.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const ids=["kp-income","kp-save","kp-expenses","kp-existing","kp-med-existing","kp-em-months","kp-med-months","kp-years","kp-return","kp-gold","kp-lic","kp-ppf","kp-nps","kp-mf"];
+const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Math.max(0,Math.round(n)));
+const val=id=>Math.max(0,Number($(id).value)||0);
+const assets=[["Gold","kp-gold"],["LIC","kp-lic"],["PPF","kp-ppf"],["NPS","kp-nps"],["Mutual Funds","kp-mf"]];
+let latest=null;
+function calc(){
+const income=val("kp-income"),save=val("kp-save"),expense=val("kp-expenses"),emTarget=expense*val("kp-em-months"),medTarget=expense*val("kp-med-months");
+const emGap=Math.max(0,emTarget-val("kp-existing")),medGap=Math.max(0,medTarget-val("kp-med-existing"));
+const pct=assets.map(a=>val(a[1])),pctTotal=pct.reduce((a,b)=>a+b,0),years=Math.max(1,Math.min(40,Math.round(val("kp-years")||1))),rate=Math.min(30,val("kp-return"))/100;
+$("kp-em-target").textContent=fmt(emTarget);$("kp-med-target").textContent=fmt(medTarget);
+$("kp-em-gap").textContent="Still needed: "+fmt(emGap);$("kp-med-gap").textContent="Still needed: "+fmt(medGap);
+$("kp-safety-note").textContent=emGap+medGap===0?"Your two safety targets are covered based on the amounts entered. Review them when your circumstances change.":"Combined remaining safety-fund gap: "+fmt(emGap+medGap)+". Consider directing savings to these accessible reserves before investing for long-term growth.";
+$("kp-total-pct").textContent=pctTotal+"%";$("kp-pct-warning").textContent=pctTotal===100?"":" — Adjust the percentages to total exactly 100% before using the split or downloads.";
+const valid=pctTotal===100;
+const tbody=$("kp-split-body");tbody.innerHTML="";
+assets.forEach((a,i)=>{const tr=document.createElement("tr");const amount=valid?save*pct[i]/100:0;[a[0],pct[i]+"%",fmt(amount)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
+const monthly=valid?save:0,n=years*12,mr=rate/12,future=mr===0?monthly*n:monthly*((Math.pow(1+mr,n)-1)/mr)*(1+mr),invested=monthly*n;
+$("kp-invested").textContent=fmt(invested);$("kp-future").textContent=valid?fmt(future):"Fix allocation";
+const schedule=[];for(let y=0;y<=years;y++){const months=y*12;const v=mr===0?monthly*months:monthly*((Math.pow(1+mr,months)-1)/mr)*(1+mr);schedule.push({year:y,invested:monthly*months,value:v})}
+draw(schedule);
+latest={income,save,expense,emTarget,medTarget,emGap,medGap,pctTotal,valid,years,rate,schedule,assets:assets.map((a,i)=>({name:a[0],pct:pct[i],monthly:valid?save*pct[i]/100:0}))};
+}
+function draw(data){
+const canvas=$("kp-chart"),w=canvas.clientWidth||600,h=canvas.clientHeight||300,dpr=Math.min(devicePixelRatio||1,2);
+canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+const pad={l:76,r:18,t:18,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,max=Math.max(1,...data.map(x=>x.value))*1.08;
+ctx.font="12px Arial";ctx.textAlign="right";ctx.textBaseline="middle";
+for(let i=0;i<=4;i++){const y=pad.t+ph-i*ph/4;ctx.strokeStyle="#e2e8f0";ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillStyle="#64748b";ctx.fillText(short(max*i/4),pad.l-8,y)}
+ctx.textAlign="center";ctx.textBaseline="top";data.forEach((d,i)=>{if(i===0||i===data.length-1||i%Math.max(1,Math.ceil(data.length/8))===0)ctx.fillText("Yr "+d.year,pad.l+(i/(data.length-1||1))*pw,pad.t+ph+10)});
+ctx.beginPath();data.forEach((d,i)=>{const x=pad.l+(i/(data.length-1||1))*pw,y=pad.t+ph-(d.value/max)*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#0f766e";ctx.lineWidth=3;ctx.stroke();
+}
+function short(n){if(n>=1e7)return "₹"+(n/1e7).toFixed(1)+"Cr";if(n>=1e5)return "₹"+(n/1e5).toFixed(1)+"L";if(n>=1e3)return "₹"+(n/1e3).toFixed(0)+"K";return "₹"+Math.round(n)}
+function csv(){
+if(!latest.valid){alert("Please adjust your five allocation percentages to total exactly 100%.");return}
+const rows=[["PLANKARTA KARTA PLANNER — PERSONAL ROADMAP"],["Monthly income",latest.income],["Planned monthly savings",latest.save],["Essential monthly expenses",latest.expense],["General emergency fund target",latest.emTarget],["Medical reserve target",latest.medTarget],["Emergency gap",latest.emGap],["Medical reserve gap",latest.medGap],[],["Allocation","Share (%)","Monthly amount (INR)"],...latest.assets.map(a=>[a.name,a.pct,a.monthly]),[],["Year","Total contributions (INR)","Illustrative value (INR)"],...latest.schedule.map(s=>[s.year,Math.round(s.invested),Math.round(s.value)])];
+const text=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+const blob=new Blob(["\uFEFF"+text],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="PlanKarta-personal-roadmap.csv";a.click();URL.revokeObjectURL(url);
+}
+ids.forEach(id=>$(id).addEventListener("input",calc));$("kp-csv").addEventListener("click",csv);$("kp-pdf").addEventListener("click",()=>window.print());window.addEventListener("resize",()=>latest&&draw(latest.schedule));calc();
+})();
+</script>
+</body></html>
