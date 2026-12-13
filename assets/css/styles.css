@@ -100,8 +100,18 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  max-width: 1120px;
   min-height: 64px;
   gap: 1rem;
+}
+
+.header-inner .brand {
+  flex: 0 0 auto;
+}
+
+.header-inner .site-nav {
+  margin-left: auto;
+  justify-content: flex-end;
 }
 
 .brand {
