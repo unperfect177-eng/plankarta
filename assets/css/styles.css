@@ -663,6 +663,8 @@ input[type="range"] {
 }
 
 .kpi-box {
+  min-width: 0;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -690,15 +692,19 @@ input[type="range"] {
 }
 
 .kpi-value {
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-size: clamp(0.95rem, 1.45vw, 1.5rem);
   font-weight: 800;
   line-height: 1.2;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .kpi-sub {
+  min-width: 0;
   font-size: 0.78rem;
   margin-top: 0.25rem;
   opacity: 0.85;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Charts ---------- */
