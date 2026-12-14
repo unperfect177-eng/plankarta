@@ -43,6 +43,35 @@
     </div>
   </div>
 
+  <section class="container" style="padding-top:1.25rem">
+    <div class="card" id="family-scheme-finder">
+      <h2 style="font-size:1.3rem;margin-bottom:.35rem">Find Government Schemes for Your Family</h2>
+      <p style="color:var(--text-muted);margin-top:0">Discover potentially relevant Central Government and your State Government schemes using your family's profile. Results are guidance only; the scheme authority makes the final eligibility decision.</p>
+      <div class="calc-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem">
+        <div>
+          <h3>1. Your eligibility profile</h3>
+          <div class="form-group"><label for="sf-state">State / Union Territory</label><select id="sf-state"><option value="">Select state / UT</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
+          <div class="form-group"><label for="sf-district">District (optional)</label><input id="sf-district" type="text" maxlength="70" placeholder="Enter district"></div>
+          <div class="form-group"><label for="sf-income">Annual family income (₹)</label><input id="sf-income" type="number" min="0" max="100000000" placeholder="e.g. 300000"></div>
+          <div class="form-group"><label for="sf-residence">Residence</label><select id="sf-residence"><option value="">Select</option><option value="rural">Rural</option><option value="urban">Urban</option></select></div>
+          <div class="form-group"><label for="sf-category">Social category (optional)</label><select id="sf-category"><option value="">Prefer not to say / Not applicable</option><option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option><option value="general">General</option></select></div>
+          <div class="form-group"><label for="sf-occupation">Main occupation</label><select id="sf-occupation"><option value="">Select</option><option value="salaried">Salaried</option><option value="self-employed">Self-employed / business</option><option value="farmer">Farmer</option><option value="unorganised">Unorganised worker</option><option value="student">Student</option><option value="homemaker">Homemaker</option><option value="unemployed">Unemployed</option><option value="retired">Retired</option></select></div>
+          <div class="form-group"><label for="sf-disability">Person with disability in family?</label><select id="sf-disability"><option value="">Select</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+        </div>
+        <div>
+          <h3>2. Family members</h3>
+          <p style="font-size:.88rem;color:var(--text-muted)">Add each person whose eligibility you want to check. Names are optional; relationship, age and gender help identify relevant schemes.</p>
+          <div id="sf-members" style="display:grid;gap:.65rem"></div>
+          <button type="button" class="btn btn-secondary" id="sf-add-member" style="margin-top:.7rem">+ Add family member</button>
+          <div class="form-group" style="margin-top:1rem"><label for="sf-needs">What support are you looking for?</label><select id="sf-needs" multiple size="7"><option value="education">Education / scholarship</option><option value="girl-child">Girl child / women</option><option value="health">Healthcare</option><option value="pension">Old-age / social pension</option><option value="insurance">Life / accident insurance</option><option value="housing">Housing</option><option value="farmer">Farmer support</option><option value="employment">Employment / skill development</option><option value="business">Business / self-employment</option><option value="savings">Small savings / future planning</option></select><small class="hint">Select one or more. Leave blank to explore all categories.</small></div>
+          <button type="button" class="btn btn-primary" id="sf-find" style="width:100%">Find relevant schemes</button>
+        </div>
+      </div>
+      <div id="sf-results" aria-live="polite" style="margin-top:1.25rem"></div>
+      <p class="hint" style="margin-bottom:0">Privacy: this finder runs in your browser. It does not submit your family profile to PlanKarta. Do not enter Aadhaar, bank details, OTPs or other sensitive identifiers here.</p>
+    </div>
+  </section>
+
   <div class="container content-layout">
     <main>
       <div class="calc-grid">
@@ -254,6 +283,70 @@
     </div>
   </footer>
 
+  <script>
+  (function(){
+    const members=document.getElementById("sf-members"),results=document.getElementById("sf-results");
+    let memberId=0;
+    function addMember(rel="Self",age="",gender=""){
+      const id=++memberId,wrap=document.createElement("div");
+      wrap.className="card";wrap.style.padding=".75rem";wrap.dataset.memberId=id;
+      const row=document.createElement("div");row.style.display="grid";row.style.gridTemplateColumns="1fr 1fr 1fr auto";row.style.gap=".45rem";row.style.alignItems="end";
+      const field=(label,control)=>{const box=document.createElement("div");const l=document.createElement("label");l.textContent=label;l.style.fontSize=".78rem";box.append(l,control);return box};
+      const relationship=document.createElement("select");
+      ["Self","Spouse","Parent","Child","Other dependant"].forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;relationship.append(o)});relationship.value=rel;
+      const ageInput=document.createElement("input");ageInput.type="number";ageInput.min="0";ageInput.max="120";ageInput.placeholder="Age";ageInput.value=age;
+      const genderInput=document.createElement("select");[["","Gender"],["female","Female"],["male","Male"],["other","Other / prefer not to say"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;genderInput.append(o)});genderInput.value=gender;
+      const remove=document.createElement("button");remove.type="button";remove.className="btn btn-secondary";remove.textContent="×";remove.setAttribute("aria-label","Remove family member");remove.addEventListener("click",()=>wrap.remove());
+      row.append(field("Relationship",relationship),field("Age",ageInput),field("Gender",genderInput),remove);
+      const name=document.createElement("input");name.type="text";name.maxLength=60;name.placeholder="Name (optional)";name.style.marginTop=".5rem";
+      wrap.append(row,name);members.append(wrap);
+    }
+    addMember("Self");
+    function selectedNeeds(){return Array.from(document.getElementById("sf-needs").selectedOptions).map(o=>o.value)}
+    function addResult(title,scope,why,url,label){
+      const card=document.createElement("div");card.className="info-box";card.style.marginBottom=".65rem";
+      const h=document.createElement("strong");h.textContent=title+" — "+scope;
+      const p=document.createElement("p");p.textContent=why;p.style.margin=".35rem 0";
+      const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";
+      card.append(h,p,a);results.append(card);
+    }
+    document.getElementById("sf-add-member").addEventListener("click",()=>addMember("Child"));
+    document.getElementById("sf-find").addEventListener("click",()=>{
+      const state=document.getElementById("sf-state").value;
+      const income=document.getElementById("sf-income").value;
+      const occupation=document.getElementById("sf-occupation").value;
+      const disability=document.getElementById("sf-disability").value;
+      const category=document.getElementById("sf-category").value;
+      const needs=selectedNeeds();
+      const people=Array.from(members.children).map(w=>{
+        const selects=w.querySelectorAll("select"),age=Number(w.querySelector('input[type="number"]').value),name=w.querySelector('input[type="text"]').value.trim();
+        return {rel:selects[0].value,age,gender:selects[1].value,name};
+      }).filter(x=>Number.isFinite(x.age)&&x.age>=0);
+      if(!state){results.textContent="Please select your State / Union Territory to find state-specific schemes.";return}
+      if(!people.length){results.textContent="Please add at least one family member with an age.";return}
+      results.innerHTML="";
+      const intro=document.createElement("p");intro.textContent="Potential matches to investigate based on the profile entered. These are discovery leads, not confirmed eligibility or approval. Check each scheme's current rules and documents with the implementing authority.";results.append(intro);
+      const my=document.createElement("div");my.className="card";my.style.marginBottom=".8rem";
+      const mh=document.createElement("h3");mh.textContent="Central + State scheme discovery";const mp=document.createElement("p");mp.textContent="Use the Government of India's official myScheme personalised search. Enter the same profile details there to see the scheme catalogue and scheme-specific eligibility questionnaire.";const ma=document.createElement("a");ma.href="https://www.myscheme.gov.in/";ma.target="_blank";ma.rel="noopener noreferrer";ma.className="btn btn-primary";ma.textContent="Open official myScheme portal ↗";my.append(mh,mp,ma);results.append(my);
+      const wb=state==="West Bengal";
+      if(wb)addResult("West Bengal Government scheme directory","State schemes","Browse current state programmes, including education, women and child, social welfare, health and livelihood schemes. Check the scheme page for district, income, age and category rules.","https://wb.gov.in/government-schemes.aspx","Open West Bengal official scheme directory");
+      const chosen=needs.length?needs:["education","girl-child","health","pension","insurance","housing","farmer","employment","business","savings"];
+      const candidates=[];
+      if(chosen.includes("girl-child")||chosen.includes("savings"))people.filter(p=>p.gender==="female"&&p.age<10).forEach(p=>candidates.push(["Sukanya Samriddhi Yojana","Central Government","For an eligible girl child below 10 years; account opening and guardian conditions apply. Verify current deposit rules and documents.", "https://www.nsiindia.gov.in/","Official National Savings Institute"]));
+      if(wb&&chosen.includes("girl-child"))people.filter(p=>p.gender==="female"&&p.age>=13&&p.age<=18).forEach(p=>candidates.push(["Kanyashree Prakalpa","West Bengal","Potential lead for eligible adolescent girls; age, education, marital status and family-income conditions depend on the applicable Kanyashree component. Verify with the state portal.", "https://wb.gov.in/government-schemes.aspx","West Bengal scheme directory"]));
+      if(wb&&chosen.includes("education"))people.filter(p=>p.age>=5&&p.age<=25).forEach(p=>candidates.push(["Shikshashree / Medhashree / student scholarships","West Bengal","Potential education-support leads. Eligibility varies by class, community/category, family income, institution and current application rules.", "https://wb.gov.in/government-schemes.aspx","West Bengal scheme directory"]));
+      if(chosen.includes("pension"))people.filter(p=>p.age>=60).forEach(p=>candidates.push(["Old-age pension schemes","Central and State (where applicable)","Check age, income, residence, existing pension and category conditions. Different central and state pension programmes have different rules.", "https://www.myscheme.gov.in/","Check personalised eligibility"]));
+      if(chosen.includes("health"))candidates.push(["Government health coverage","Central and State (where applicable)","Check household eligibility and the currently active health coverage programme for your state. Do not assume coverage from age or income alone.", "https://www.myscheme.gov.in/","Check personalised eligibility"]);
+      if(chosen.includes("insurance"))candidates.push(["Government-backed life / accident insurance options","Central Government","Explore schemes such as PMJJBY and PMSBY; age limits, bank-account requirements, premium and enrolment windows apply. Verify current terms with the participating bank/insurer.", "https://www.jansuraksha.gov.in/","Official Jan Suraksha portal"]);
+      if(chosen.includes("farmer")||occupation==="farmer")candidates.push(["Farmer support schemes","Central and State (where applicable)","Check landholding, cultivation, state registration and exclusion conditions for relevant farmer-support programmes.", "https://www.myscheme.gov.in/","Check personalised eligibility"]);
+      if(chosen.includes("business")||occupation==="self-employed")candidates.push(["Micro-enterprise and self-employment support","Central and State (where applicable)","Potential support may depend on business activity, vendor status, enterprise size, credit history and registration.", "https://www.myscheme.gov.in/","Check personalised eligibility"]);
+      if(chosen.includes("housing"))candidates.push(["Housing assistance","Central and State (where applicable)","Check rural/urban residence, household housing status, income, prior benefits and local survey/selection requirements.", "https://www.myscheme.gov.in/","Check personalised eligibility"]);
+      if(chosen.includes("employment")||occupation==="unemployed"||occupation==="unorganised")candidates.push(["Employment, skill and worker welfare schemes","Central and State (where applicable)","Relevant programmes depend on age, occupation, registration, education, income and state residence.", "https://www.myscheme.gov.in/","Check personalised eligibility"]);
+      candidates.forEach(x=>addResult(x[0],x[1],x[2],x[3],x[4]));
+      const details=document.createElement("p");details.style.fontSize=".85rem";details.style.color="var(--text-muted)";details.textContent="Profile filters used: "+people.length+" family member(s); annual family income "+(income? "₹"+Number(income).toLocaleString("en-IN"):"not provided")+"; occupation "+(occupation||"not provided")+"; social category "+(category||"not provided")+"; disability in family "+(disability||"not provided")+". These fields help narrow official searches; PlanKarta does not certify eligibility.";results.append(details);
+    });
+  })();
+  </script>
   <script src="assets/js/finance.js"></script>
   <script src="assets/js/charts.js"></script>
   <script src="assets/js/site.js"></script>
