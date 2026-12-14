@@ -17,7 +17,7 @@
 #kp-split{overflow-x:auto}#kp-split table{min-width:760px}
 @media(max-width:850px){.kp-grid{grid-template-columns:1fr}.kp-allocation{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.kp-fields{grid-template-columns:1fr}.kp-allocation{grid-template-columns:1fr 1fr}.kp-chart{height:260px}}
-@media print{.site-header,.site-footer,.kp-actions,.kp-input-panel{display:none!important}.kp-grid{display:block}.card{break-inside:avoid;box-shadow:none}}
+@media print{@page{size:A4 landscape;margin:10mm}html,body{background:#fff!important;color:#111!important;font-size:9pt}.site-header,.site-footer,.kp-actions,.kp-input-panel,.kp-add-goal,.kp-remove-goal{display:none!important}.container{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}.kp-grid{display:block!important}.kp-grid>div{display:block!important}.card{box-shadow:none!important;border:1px solid #cbd5e1!important;break-inside:avoid;margin:0 0 7mm!important;padding:7mm!important}.kp-chart{height:190px!important;max-height:190px!important}#kp-split{overflow:visible!important}#kp-split table{min-width:0!important;width:100%!important;font-size:7.5pt}#kp-split th,#kp-split td{padding:4px!important}.kp-print-name{display:block!important}.kp-tracker-card{break-before:page;page-break-before:always;break-inside:auto!important}.kp-tracker-wrap{overflow:visible!important}.kp-tracker{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:collapse;font-size:7pt}.kp-tracker th,.kp-tracker td{border:1px solid #333!important;padding:5px 2px!important;text-align:center;height:25px}.kp-tracker th:nth-child(2),.kp-tracker td:nth-child(2){text-align:left;width:18%}.kp-tracker th:nth-child(1){width:4%}.kp-tracker th:nth-child(3){width:8%}}
 </style>
 </head>
 <body>
@@ -81,11 +81,8 @@
 </div>
 <p class="kp-note" id="kp-growth-summary" aria-live="polite">Your projected corpus is the total amount invested plus estimated growth.</p>
 </section>
-<section class="card">
-<h2 style="font-size:1.15rem">5. Your downloadable roadmap</h2>
-<p class="kp-note">Download your inputs, savings targets, allocation and year-by-year illustration. The PDF option opens your browser's print dialog; choose “Save as PDF”.</p>
-<div class="kp-actions"><button type="button" class="btn btn-primary" id="kp-csv">Download Excel-compatible CSV</button><button type="button" class="btn btn-secondary" id="kp-pdf">Download / Save PDF</button></div>
-</section>
+<section class="card"><h2 style="font-size:1.15rem">5. Your downloadable roadmap</h2><p class="kp-note">Your PDF includes your personal summary and annual manual tracker. In the print dialog, choose Save as PDF and landscape orientation.</p><div class="kp-actions"><button type="button" class="btn btn-primary" id="kp-csv">Download Excel-compatible CSV</button><button type="button" class="btn btn-secondary" id="kp-pdf">Download / Save PDF</button></div></section>
+<section class="card kp-tracker-card" id="kp-tracker-section"><div class="kp-print-name" style="display:none"><h1>PLANKARTA — PERSONAL INVESTMENT ROADMAP</h1><p>Name: <strong id="kp-print-person-name">Not provided</strong> &nbsp; | &nbsp; Tracker year: <strong id="kp-print-year">2027</strong></p></div><h2 style="font-size:1.15rem">6. Annual investment goal tracker</h2><p class="kp-note">Track the actual amount invested each month. Your five investment categories are included automatically. Add extra goals such as travel savings, festival savings or recurring deposits. Print and fill the monthly cells manually.</p><div class="kp-fields kp-add-goal" style="max-width:360px;margin-bottom:1rem"><div class="form-group"><label for="kp-tracker-year">Tracking year</label><input id="kp-tracker-year" type="number" min="2020" max="2100" value="2027"></div></div><div id="kp-custom-goals" class="kp-add-goal" style="display:grid;gap:.6rem;margin-bottom:.8rem"></div><div class="kp-actions kp-add-goal"><button type="button" class="btn btn-secondary" id="kp-add-goal">+ Add your own goal</button></div><div class="kp-tracker-wrap" style="overflow-x:auto;margin-top:1rem"><table class="kp-tracker" style="width:100%;border-collapse:collapse;min-width:900px"><thead><tr><th colspan="15" class="kp-tracker-title" id="kp-tracker-heading">YEAR ON GOAL PLAN 2027</th></tr><tr><th>Sl. No.</th><th>Investment Area / Goal</th><th>Planned / month</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th></tr></thead><tbody id="kp-tracker-body"></tbody></table></div><p class="kp-note">Monthly cells are intentionally blank for handwritten tracking. Planned amounts are taken from your investment allocation and extra goals.</p></section>
 </div></div>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-bottom" style="border-top:0;padding-top:0"><span>&copy; 2026 PLANKARTA. Educational projections only.</span><span><a href="contact.html">Contact</a> &bull; <a href="privacy-policy.html">Privacy Policy</a> &bull; <a href="disclaimer.html">Disclaimer</a></span></div></div></footer>
@@ -97,7 +94,9 @@ const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Math.max(0,Math.round(n)));
 const val=id=>Math.max(0,Number($(id).value)||0);
 const assets=[["Gold","kp-gold","kp-gold-rate","#b7791f"],["LIC","kp-lic","kp-lic-rate","#64748b"],["PPF","kp-ppf","kp-ppf-rate","#0f766e"],["NPS","kp-nps","kp-nps-rate","#7c3aed"],["Mutual Funds","kp-mf","kp-mf-rate","#2563eb"]];
-let latest=null;
+let latest=null,customGoals=[],customGoalId=0;
+function renderCustomGoals(){const host=$("kp-custom-goals");host.innerHTML="";customGoals.forEach(g=>{const row=document.createElement("div");row.className="kp-fields";row.style.gridTemplateColumns="minmax(0,1fr) minmax(120px,.5fr) auto";row.style.alignItems="end";const n=document.createElement("div");n.className="form-group";const nl=document.createElement("label");nl.textContent="Extra goal name";const ni=document.createElement("input");ni.type="text";ni.maxLength=70;ni.placeholder="e.g. Travel savings";ni.value=g.name;ni.addEventListener("input",()=>g.name=ni.value);n.append(nl,ni);const a=document.createElement("div");a.className="form-group";const al=document.createElement("label");al.textContent="Monthly amount (₹)";const ai=document.createElement("input");ai.type="number";ai.min="0";ai.value=g.monthly;ai.addEventListener("input",()=>g.monthly=Math.max(0,Number(ai.value)||0));a.append(al,ai);const b=document.createElement("button");b.type="button";b.className="btn btn-secondary kp-remove-goal";b.textContent="Remove";b.addEventListener("click",()=>{customGoals=customGoals.filter(x=>x.id!==g.id);renderCustomGoals()});row.append(n,a,b);host.appendChild(row)})}
+function renderTracker(rows){const year=Math.max(2020,Math.min(2100,Math.round(val("kp-tracker-year")||2027)));$("kp-tracker-year").value=year;$("kp-tracker-heading").textContent="YEAR ON GOAL PLAN "+year;$("kp-print-year").textContent=year;$("kp-print-person-name").textContent=latest&&latest.name?latest.name:"Not provided";const body=$("kp-tracker-body");body.innerHTML="";(rows||[]).forEach((a,i)=>{const tr=document.createElement("tr");[i+1,a.name,fmt(a.monthly),...Array(12).fill("")].forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j===1)td.style.textAlign="left";tr.appendChild(td)});body.appendChild(tr)})}
 function short(n){if(n>=1e7)return "₹"+(n/1e7).toFixed(1)+"Cr";if(n>=1e5)return "₹"+(n/1e5).toFixed(1)+"L";if(n>=1e3)return "₹"+(n/1e3).toFixed(0)+"K";return "₹"+Math.round(n)}
 function calc(){
 const name=$("kp-name").value.trim(),income=val("kp-income"),save=val("kp-save"),expense=val("kp-expenses");
@@ -146,8 +145,9 @@ return{name:a[0],invested:contribution,gain:Math.max(0,value-contribution),value
 });
 schedule.push({year:y,series,invested:series.reduce((s,a)=>s+a.invested,0),gain:series.reduce((s,a)=>s+a.gain,0),value:series.reduce((s,a)=>s+a.value,0)});
 }
-latest={name,income,save,expense,emTarget,medTarget,emGap,medGap,pctTotal,years,schedule,assets:projections,invested,gain,future};
-draw(projections);
+const trackerRows=[...projections.map(a=>({name:a.name,monthly:a.monthly})),...customGoals.filter(g=>g.name.trim()).map(g=>({name:g.name.trim(),monthly:g.monthly}))];
+latest={name,income,save,expense,emTarget,medTarget,emGap,medGap,pctTotal,years,schedule,assets:projections,invested,gain,future,trackerRows,trackerYear:Math.max(2020,Math.min(2100,Math.round(val("kp-tracker-year")||2027)))};
+draw(projections);renderTracker(trackerRows);
 $("kp-calc-status").textContent="Calculation updated for "+years+" years. Your table, chart and summary are ready.";
 }
 function draw(rows){
@@ -181,14 +181,16 @@ const rows=[["PLANKARTA KARTA PLANNER — PERSONAL ROADMAP"],["Name",latest.name
 ...latest.assets.map(a=>[a.name,a.pct,a.monthly,a.rate,Math.round(a.invested),Math.round(a.gain),Math.round(a.future)]),
 [],["Overall summary"],["Total invested (INR)",Math.round(latest.invested)],["Total estimated gain (INR)",Math.round(latest.gain)],["Total projected corpus (INR)",Math.round(latest.future)],[],
 ["Year","Investment","Total invested (INR)","Estimated gain (INR)","Projected value (INR)"],
-...latest.schedule.flatMap(s=>s.series.map(a=>[s.year,a.name,Math.round(a.invested),Math.round(a.gain),Math.round(a.value)]))];
+...latest.schedule.flatMap(s=>s.series.map(a=>[s.year,a.name,Math.round(a.invested),Math.round(a.gain),Math.round(a.value)])),[],["ANNUAL MANUAL INVESTMENT TRACKER",latest.trackerYear],["Sl. No.","Investment Area / Goal","Planned / month","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],...latest.trackerRows.map((a,i)=>[i+1,a.name,a.monthly,...Array(12).fill("")])];
 const csvText=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
 const blob=new Blob(["\uFEFF"+csvText],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
 a.href=url;a.download="PlanKarta-personal-roadmap.csv";a.click();URL.revokeObjectURL(url);
 }
+$("kp-add-goal").addEventListener("click",()=>{customGoals.push({id:++customGoalId,name:"",monthly:0});renderCustomGoals()});
+$("kp-tracker-year").addEventListener("change",()=>{if(latest)renderTracker(latest.trackerRows)});
 $("kp-calculate").addEventListener("click",calc);
 $("kp-csv").addEventListener("click",csv);
-$("kp-pdf").addEventListener("click",()=>{if(!latest){alert("Please select Calculate before saving your PDF roadmap.");return;}window.print();});
+$("kp-pdf").addEventListener("click",()=>{if(!latest){alert("Please select Calculate before saving your PDF roadmap.");return;}renderTracker(latest.trackerRows);window.print();});
 window.addEventListener("resize",()=>{if(latest)draw(latest.assets);});
 calc();
 })();
