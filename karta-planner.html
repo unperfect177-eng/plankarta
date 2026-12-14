@@ -43,6 +43,7 @@
 <div class="form-group"><label for="kp-em-months">Emergency fund target</label><select id="kp-em-months"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select></div>
 <div class="form-group"><label for="kp-med-months">Medical reserve target</label><select id="kp-med-months"><option value="1">1 month</option><option value="2" selected>2 months</option><option value="3">3 months</option><option value="4">4 months</option></select></div>
 <div class="form-group"><label for="kp-years">Projection period (years)</label><input id="kp-years" type="number" min="1" max="40" value="15"></div>
+<div class="form-group" style="display:flex;align-items:flex-end"><button type="button" class="btn btn-primary" id="kp-calculate-details" style="width:100%">Calculate</button></div>
 
 </div>
 <p class="kp-note">Emergency and medical reserves are separate safety goals. They are not counted as investment returns.</p>
@@ -189,6 +190,7 @@ a.href=url;a.download="PlanKarta-personal-roadmap.csv";a.click();URL.revokeObjec
 $("kp-add-goal").addEventListener("click",()=>{customGoals.push({id:++customGoalId,name:"",monthly:0});renderCustomGoals()});
 $("kp-calculate-tracker").addEventListener("click",calc);
 $("kp-tracker-year").addEventListener("change",()=>{if(latest)renderTracker(latest.trackerRows)});
+$("kp-calculate-details").addEventListener("click",calc);
 $("kp-calculate").addEventListener("click",calc);
 $("kp-csv").addEventListener("click",csv);
 $("kp-pdf").addEventListener("click",()=>{if(!latest){alert("Please select Calculate before saving your PDF roadmap.");return;}renderTracker(latest.trackerRows);window.print();});
