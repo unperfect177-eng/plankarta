@@ -28,7 +28,8 @@ nodes.forEach((node,i)=>{
  node.addEventListener("click",()=>{
   const code=node.dataset.country,country=window.PlankartaCountries.get(code);
   if(!country)return;
-  window.PlankartaCountries.setSelected(code);\n  sessionStorage.setItem("plankarta_country_session", "1");
+  window.PlankartaCountries.setSelected(code);
+  sessionStorage.setItem("plankarta_country_session", "1");
   nodes.forEach(n=>n.classList.toggle("selected",n===node));
   flag.textContent=country.flag;title.textContent="Welcome to PLANKARTA "+country.name;
   overlay.classList.add("active");overlay.setAttribute("aria-hidden","false");
