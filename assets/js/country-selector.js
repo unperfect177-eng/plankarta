@@ -31,6 +31,7 @@ nodes.forEach((node,i)=>{
   window.PlankartaCountries.setSelected(code);
   sessionStorage.setItem("plankarta_country_session", "1");
   nodes.forEach(n=>n.classList.toggle("selected",n===node));
+  document.body.classList.add("is-selecting");
   flag.textContent=country.flag;title.textContent="Welcome to PLANKARTA "+country.name;
   overlay.classList.add("active");overlay.setAttribute("aria-hidden","false");
   tone(392,.2,.04);setTimeout(()=>tone(523,.24,.04),170);setTimeout(()=>tone(659,.32,.035),360);
