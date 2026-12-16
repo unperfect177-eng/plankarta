@@ -37,8 +37,5 @@ nodes.forEach((node,i)=>{
   setTimeout(()=>{window.location.href=code==="IN"?"index.html":"country-experience.html";},1650);
  });
 });
-const saved=window.PlankartaCountries.getSelected();
-if(saved && window.location.pathname.endsWith("/country.html")) {
- // Keep the gateway visible when deliberately opened so visitors can change region.
-}
+// Country selection is temporary and is cleared when this browser tab session ends.
 })();
