@@ -193,9 +193,9 @@
                 <th>Rate (Nominal / Real)</th>
                 <th>Total Invested</th>
                 <th>Maturity (Nominal)</th>
-                <th>Today's Money (Real)</th>
-                <th>Wealth Gained</th>
                 <th>Lock-in, Risk &amp; Tax Notes</th>
+                <th>Wealth Gained</th>
+                <th>Today's Money (Real)</th>
               </tr>
             </thead>
             <tbody id="cmp-table-body"></tbody>
@@ -553,13 +553,13 @@
                 </td>
                 <td class="num">${PlankartaFinance.formatINR(s.totalInvested)}</td>
                 <td class="num"><strong>${PlankartaFinance.formatINR(s.nominalMaturity)}</strong></td>
-                <td class="num" style="color:var(--blue-900);"><strong>${PlankartaFinance.formatINR(s.realMaturity)}</strong></td>
-                <td class="num" style="color:var(--green-700);">${PlankartaFinance.formatINR(s.nominalGain)}</td>
                 <td style="font-size:0.82rem;color:var(--text-muted);min-width:220px;">
                   <strong>Lock-in:</strong> ${s.lockIn}<br />
                   <strong>Risk:</strong> ${s.risk}<br />
                   <strong>Tax:</strong> ${s.taxNote}
                 </td>
+                <td class="num" style="color:var(--green-700);">${PlankartaFinance.formatINR(s.nominalGain)}</td>
+                <td class="num" style="color:var(--blue-900);"><strong>${PlankartaFinance.formatINR(s.realMaturity)}</strong></td>
               </tr>
             `;
           })
