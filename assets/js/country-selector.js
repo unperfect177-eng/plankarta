@@ -29,6 +29,9 @@ function render(){
   if(offset>half)offset-=cards.length;
   if(offset< -half)offset+=cards.length;
   card.style.setProperty("--offset",offset);
+  const mobile=window.matchMedia("(max-width:760px)").matches;
+  card.style.setProperty("--card-x",(offset*(mobile?125:190))+"px");
+  card.style.setProperty("--card-rotation",(offset*(mobile?-20:-24))+"deg");
   const distance=Math.abs(offset);
   card.style.setProperty("--card-scale",String(1-Math.min(distance,3)*.105));
   card.style.setProperty("--card-opacity",String(1-Math.min(distance,3)*.19));
@@ -68,4 +71,5 @@ stage.addEventListener("pointerup",()=>{if(dragStart!==null&&Math.abs(dragDelta)
 stage.addEventListener("pointercancel",()=>{dragStart=null;dragDelta=0;});
 soundBtn.addEventListener("click",()=>{soundOn=!soundOn;soundBtn.setAttribute("aria-pressed",String(soundOn));soundBtn.innerHTML=soundOn?"♫ <span>Sound on</span>":"♫ <span>Sound off</span>";if(soundOn){tone(523,.18,.035);setTimeout(()=>tone(659,.22,.03),130);}});
 render();
+window.addEventListener("resize",render,{passive:true});
 })();
