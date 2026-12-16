@@ -1,42 +1,66 @@
 (function(){
 "use strict";
-const nodes=document.querySelectorAll(".country-node");
+const cards=Array.from(document.querySelectorAll(".country-card"));
+const stage=document.getElementById("country-coverflow");
+const prev=document.getElementById("country-prev");
+const next=document.getElementById("country-next");
+const pagination=document.getElementById("country-pagination");
 const overlay=document.getElementById("country-transition");
 const title=document.getElementById("transition-title");
 const flag=document.getElementById("transition-flag");
 const soundBtn=document.getElementById("sound-toggle");
-let audioContext=null,soundOn=false;
+let activeIndex=Math.max(0,cards.findIndex(card=>card.dataset.country==="IN"));
+let audioContext=null,soundOn=false,dragStart=null,dragDelta=0;
 function tone(freq,duration,volume){
-  if(!soundOn)return;
-  try{
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx)return;
-    audioContext=audioContext||new Ctx();
-    if(audioContext.state==="suspended")audioContext.resume();
-    const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-    osc.type="sine";osc.frequency.setValueAtTime(freq,audioContext.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(freq*1.45,audioContext.currentTime+duration);
-    gain.gain.setValueAtTime(volume,audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-    osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration);
-  }catch(e){}
+ if(!soundOn)return;
+ try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+ audioContext=audioContext||new Ctx();if(audioContext.state==="suspended")audioContext.resume();
+ const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+ osc.type="sine";osc.frequency.setValueAtTime(freq,audioContext.currentTime);
+ osc.frequency.exponentialRampToValueAtTime(freq*1.35,audioContext.currentTime+duration);
+ gain.gain.setValueAtTime(volume,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+ osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
 }
-soundBtn.addEventListener("click",()=>{soundOn=!soundOn;soundBtn.setAttribute("aria-pressed",String(soundOn));soundBtn.innerHTML=soundOn?"♫ <span>Sound on</span>":"♫ <span>Sound off</span>";if(soundOn){tone(523,.18,.035);setTimeout(()=>tone(659,.22,.03),130);}});
-nodes.forEach((node,i)=>{
- node.addEventListener("mouseenter",()=>tone(420+i*28,.12,.012));
- node.addEventListener("focus",()=>tone(420+i*28,.12,.012));
- node.addEventListener("click",()=>{
-  const code=node.dataset.country,country=window.PlankartaCountries.get(code);
-  if(!country)return;
-  window.PlankartaCountries.setSelected(code);
-  sessionStorage.setItem("plankarta_country_session", "1");
-  nodes.forEach(n=>n.classList.toggle("selected",n===node));
-  document.body.classList.add("is-selecting");
-  flag.textContent=country.flag;title.textContent="Welcome to PLANKARTA "+country.name;
-  overlay.classList.add("active");overlay.setAttribute("aria-hidden","false");
-  tone(392,.2,.04);setTimeout(()=>tone(523,.24,.04),170);setTimeout(()=>tone(659,.32,.035),360);
-  setTimeout(()=>{window.location.href=code==="IN"?"index.html":"country-experience.html";},1650);
+function render(){
+ cards.forEach((card,index)=>{
+  let offset=index-activeIndex;
+  const half=cards.length/2;
+  if(offset>half)offset-=cards.length;
+  if(offset< -half)offset+=cards.length;
+  card.style.setProperty("--offset",offset);
+  card.classList.toggle("is-active",offset===0);
+  card.classList.toggle("is-hidden",Math.abs(offset)>3);
+  card.setAttribute("aria-current",offset===0?"true":"false");
+  card.tabIndex=offset===0?0:-1;
  });
-});
-// Country selection is temporary and is cleared when this browser tab session ends.
+ pagination.innerHTML="";
+ cards.forEach((card,index)=>{
+  const dot=document.createElement("button");dot.type="button";dot.className="coverflow-dot"+(index===activeIndex?" active":"");
+  dot.setAttribute("aria-label","Show "+window.PlankartaCountries.get(card.dataset.country).name);
+  dot.setAttribute("aria-current",index===activeIndex?"true":"false");
+  dot.addEventListener("click",()=>goTo(index));pagination.appendChild(dot);
+ });
+}
+function goTo(index){activeIndex=(index+cards.length)%cards.length;render();tone(440+activeIndex*22,.1,.012);}
+function choose(card){
+ const code=card.dataset.country,country=window.PlankartaCountries.get(code);if(!country)return;
+ window.PlankartaCountries.setSelected(code);
+ sessionStorage.setItem("plankarta_country_session","1");
+ cards.forEach(item=>item.classList.toggle("selected",item===card));
+ document.body.classList.add("is-selecting");
+ flag.textContent=country.flag;title.textContent="Welcome to PLANKARTA "+country.name;
+ overlay.classList.add("active");overlay.setAttribute("aria-hidden","false");
+ tone(392,.2,.04);setTimeout(()=>tone(523,.24,.04),170);setTimeout(()=>tone(659,.32,.035),360);
+ setTimeout(()=>{window.location.href=code==="IN"?"index.html":"country-experience.html";},1650);
+}
+cards.forEach((card,index)=>card.addEventListener("click",()=>{if(index!==activeIndex){goTo(index);return;}choose(card);}));
+prev.addEventListener("click",()=>goTo(activeIndex-1));next.addEventListener("click",()=>goTo(activeIndex+1));
+stage.addEventListener("keydown",event=>{if(event.key==="ArrowLeft"){event.preventDefault();goTo(activeIndex-1);}if(event.key==="ArrowRight"){event.preventDefault();goTo(activeIndex+1);}if(event.key==="Enter"||event.key===" "){event.preventDefault();choose(cards[activeIndex]);}});
+stage.addEventListener("pointerdown",event=>{dragStart=event.clientX;dragDelta=0;stage.setPointerCapture(event.pointerId);});
+stage.addEventListener("pointermove",event=>{if(dragStart!==null)dragDelta=event.clientX-dragStart;});
+stage.addEventListener("pointerup",()=>{if(dragStart!==null&&Math.abs(dragDelta)>35)goTo(activeIndex+(dragDelta<0?1:-1));dragStart=null;dragDelta=0;});
+stage.addEventListener("pointercancel",()=>{dragStart=null;dragDelta=0;});
+soundBtn.addEventListener("click",()=>{soundOn=!soundOn;soundBtn.setAttribute("aria-pressed",String(soundOn));soundBtn.innerHTML=soundOn?"♫ <span>Sound on</span>":"♫ <span>Sound off</span>";if(soundOn){tone(523,.18,.035);setTimeout(()=>tone(659,.22,.03),130);}});
+render();
 })();
