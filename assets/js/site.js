@@ -4,22 +4,22 @@
   const path = window.location.pathname;
   const gateway = path.endsWith("/country.html");
   const experience = path.endsWith("/country-experience.html");
-
-  // Clear the old test selection once so existing visitors see the new gateway.
-  const selectionVersion = "plankarta_country_selection_v2";
-  if (!localStorage.getItem(selectionVersion)) {
-    localStorage.removeItem("plankarta_country");
-    localStorage.setItem(selectionVersion, "1");
-  }
-
-  const selected = localStorage.getItem("plankarta_country");
   const base = new URL(".", window.location.href);
   const countryUrl = new URL("country.html", base).href;
   const experienceUrl = new URL("country-experience.html", base).href;
+  const sessionKey = "plankarta_country_session";
+  const selected = localStorage.getItem("plankarta_country");
 
-  if (!selected && !gateway) { window.location.replace(countryUrl); return; }
-  if (selected && !gateway && !experience && selected !== "IN") {
-    window.location.replace(experienceUrl); return;
+  // A new browser tab/session always starts at the country selector.
+  // Choosing a country grants access to the selected regional workspace
+  // for the remainder of this tab's session.
+  if (!gateway && !sessionStorage.getItem(sessionKey)) {
+    window.location.replace(countryUrl);
+    return;
+  }
+  if (!gateway && !experience && selected && selected !== "IN") {
+    window.location.replace(experienceUrl);
+    return;
   }
 
   const toggleBtn = document.getElementById("nav-toggle");
@@ -36,6 +36,7 @@
     link.className = "country-switch-link";
     link.textContent = "Change country";
     link.style.cssText = "font-size:.78rem;font-weight:700;margin-left:.5rem;white-space:nowrap";
+    link.addEventListener("click", () => sessionStorage.removeItem(sessionKey));
     header.appendChild(link);
   }
 
