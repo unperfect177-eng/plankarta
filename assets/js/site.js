@@ -8,7 +8,7 @@
   const countryUrl = new URL("country.html", base).href;
   const experienceUrl = new URL("country-experience.html", base).href;
   const sessionKey = "plankarta_country_session";
-  const selected = localStorage.getItem("plankarta_country");
+  const selected = sessionStorage.getItem("plankarta_country");
 
   // A new browser tab/session always starts at the country selector.
   // Choosing a country grants access to the selected regional workspace
@@ -36,7 +36,7 @@
     link.className = "country-switch-link";
     link.textContent = "Change country";
     link.style.cssText = "font-size:.78rem;font-weight:700;margin-left:.5rem;white-space:nowrap";
-    link.addEventListener("click", () => sessionStorage.removeItem(sessionKey));
+    link.addEventListener("click", () => { sessionStorage.removeItem(sessionKey); sessionStorage.removeItem("plankarta_country"); });
     header.appendChild(link);
   }
 
