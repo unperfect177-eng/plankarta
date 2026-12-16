@@ -7,21 +7,63 @@
 <meta name="description" content="Choose your country to begin your local financial planning journey with PLANKARTA.">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/country-coverflow.css">
 </head>
 <body class="country-page">
-<main class="country-shell country-motion">
-  <header class="country-top"><a href="country.html" class="country-brand"><img src="assets/images/plankarta-desktop-logo.svg" alt=""> <span>PLANKARTA</span></a><button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">♫ <span>Sound off</span></button></header>
-  <section class="country-intro"><span class="country-kicker">YOUR FINANCIAL JOURNEY, WORLDWIDE</span><h1>Choose your country</h1><p>One platform. Local financial planning. Select where you plan to manage your money.</p></section>
-  <section class="globe-stage" aria-label="Select a country">
-    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe"><div class="globe-grid"></div><div class="globe-glow"></div><span class="globe-word">PLAN<br><b>YOUR FUTURE</b></span></div>
-    <button class="country-node node-us" data-country="US" type="button"><span class="flag">🇺🇸</span><b>United States</b><small>USD · $</small></button>
-    <button class="country-node node-uae" data-country="AE" type="button"><span class="flag">🇦🇪</span><b>United Arab Emirates</b><small>AED · د.إ</small></button>
-    <button class="country-node node-uk" data-country="GB" type="button"><span class="flag">🇬🇧</span><b>United Kingdom</b><small>GBP · £</small></button>
-    <button class="country-node node-ca" data-country="CA" type="button"><span class="flag">🇨🇦</span><b>Canada</b><small>CAD · $</small></button>
-    <button class="country-node node-au" data-country="AU" type="button"><span class="flag">🇦🇺</span><b>Australia</b><small>AUD · $</small></button>
-    <button class="country-node node-sg" data-country="SG" type="button"><span class="flag">🇸🇬</span><b>Singapore</b><small>SGD · $</small></button>
-    <button class="country-node node-in" data-country="IN" type="button"><span class="flag">🇮🇳</span><b>India</b><small>INR · ₹</small></button>
+<main class="country-shell country-motion country-coverflow-page">
+  <header class="country-top">
+    <a href="country.html" class="country-brand"><img src="assets/images/plankarta-desktop-logo.svg" alt=""> <span>PLANKARTA</span></a>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">♫ <span>Sound off</span></button>
+  </header>
+
+  <section class="country-intro">
+    <span class="country-kicker">YOUR FINANCIAL JOURNEY, WORLDWIDE</span>
+    <h1>Choose your country</h1>
+    <p>One platform. Local financial planning. Select where you plan to manage your money.</p>
   </section>
+
+  <section class="country-coverflow" aria-label="Choose your country">
+    <div class="coverflow-stage" id="country-coverflow" tabindex="0" aria-roledescription="carousel" aria-label="Country selection carousel">
+      <div class="coverflow-track">
+        <button class="country-card" type="button" data-country="US" aria-label="Select United States">
+          <span class="country-card-art art-us"><span class="country-card-glow"></span><span class="country-card-flag">🇺🇸</span><span class="country-card-code">US</span></span>
+          <span class="country-card-info"><span class="country-card-label">SELECT REGION</span><strong>United States</strong><span class="country-card-currency">USD <b>·</b> $</span><span class="country-card-action">Choose country <span>→</span></span></span>
+        </button>
+        <button class="country-card" type="button" data-country="AE" aria-label="Select United Arab Emirates">
+          <span class="country-card-art art-ae"><span class="country-card-glow"></span><span class="country-card-flag">🇦🇪</span><span class="country-card-code">AE</span></span>
+          <span class="country-card-info"><span class="country-card-label">SELECT REGION</span><strong>United Arab Emirates</strong><span class="country-card-currency">AED <b>·</b> د.إ</span><span class="country-card-action">Choose country <span>→</span></span></span>
+        </button>
+        <button class="country-card" type="button" data-country="GB" aria-label="Select United Kingdom">
+          <span class="country-card-art art-gb"><span class="country-card-glow"></span><span class="country-card-flag">🇬🇧</span><span class="country-card-code">GB</span></span>
+          <span class="country-card-info"><span class="country-card-label">SELECT REGION</span><strong>United Kingdom</strong><span class="country-card-currency">GBP <b>·</b> £</span><span class="country-card-action">Choose country <span>→</span></span></span>
+        </button>
+        <button class="country-card" type="button" data-country="CA" aria-label="Select Canada">
+          <span class="country-card-art art-ca"><span class="country-card-glow"></span><span class="country-card-flag">🇨🇦</span><span class="country-card-code">CA</span></span>
+          <span class="country-card-info"><span class="country-card-label">SELECT REGION</span><strong>Canada</strong><span class="country-card-currency">CAD <b>·</b> $</span><span class="country-card-action">Choose country <span>→</span></span></span>
+        </button>
+        <button class="country-card" type="button" data-country="AU" aria-label="Select Australia">
+          <span class="country-card-art art-au"><span class="country-card-glow"></span><span class="country-card-flag">🇦🇺</span><span class="country-card-code">AU</span></span>
+          <span class="country-card-info"><span class="country-card-label">SELECT REGION</span><strong>Australia</strong><span class="country-card-currency">AUD <b>·</b> $</span><span class="country-card-action">Choose country <span>→</span></span></span>
+        </button>
+        <button class="country-card" type="button" data-country="SG" aria-label="Select Singapore">
+          <span class="country-card-art art-sg"><span class="country-card-glow"></span><span class="country-card-flag">🇸🇬</span><span class="country-card-code">SG</span></span>
+          <span class="country-card-info"><span class="country-card-label">SELECT REGION</span><strong>Singapore</strong><span class="country-card-currency">SGD <b>·</b> $</span><span class="country-card-action">Choose country <span>→</span></span></span>
+        </button>
+        <button class="country-card" type="button" data-country="IN" aria-label="Select India">
+          <span class="country-card-art art-in"><span class="country-card-glow"></span><span class="country-card-flag">🇮🇳</span><span class="country-card-code">IN</span></span>
+          <span class="country-card-info"><span class="country-card-label">SELECT REGION</span><strong>India</strong><span class="country-card-currency">INR <b>·</b> ₹</span><span class="country-card-action">Choose country <span>→</span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="coverflow-controls">
+      <button class="coverflow-arrow" id="country-prev" type="button" aria-label="Previous country">←</button>
+      <div class="coverflow-pagination" id="country-pagination" aria-label="Choose a country"></div>
+      <button class="coverflow-arrow" id="country-next" type="button" aria-label="Next country">→</button>
+    </div>
+    <p class="coverflow-hint">Swipe or use the arrows to explore countries</p>
+  </section>
+
   <p class="country-footnote">Your selection is temporary and lasts only for this browsing session.</p>
   <footer class="country-footer">© 2026 PLANKARTA · Financial planning starts with a small step.</footer>
   <div class="country-transition" id="country-transition" aria-hidden="true"><div class="transition-orb"></div><span class="transition-flag" id="transition-flag">🇮🇳</span><h2 id="transition-title">Welcome to PLANKARTA</h2><p>Every great financial journey starts with a plan.</p></div>
