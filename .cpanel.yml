@@ -10,6 +10,8 @@ deployment:
     - /bin/cp -f contact.html $DEPLOYPATH
     - /bin/cp -f privacy-policy.html $DEPLOYPATH
     - /bin/cp -f disclaimer.html $DEPLOYPATH
+    - /bin/cp -f country.html $DEPLOYPATH
+    - /bin/cp -f country-experience.html $DEPLOYPATH
     - /bin/cp -f ads.txt $DEPLOYPATH
     - /bin/cp -f robots.txt $DEPLOYPATH
     - /bin/cp -f sitemap.xml $DEPLOYPATH
