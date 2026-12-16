@@ -8,6 +8,12 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
   <!-- Google AdSense: Uncomment and replace ca-pub-0000000000000000 after approval -->
   <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script> -->
+<style>
+    #cmp-summary-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    #cmp-summary-kpis .kpi-box { min-width: 0; min-height: 154px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: center; }
+    #cmp-summary-kpis .kpi-value { overflow-wrap: anywhere; font-size: clamp(1.25rem, 2vw, 1.8rem); line-height: 1.2; }
+    @media (max-width: 520px) { #cmp-summary-kpis { grid-template-columns: 1fr; } #cmp-summary-kpis .kpi-box { min-height: 118px; } }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -460,11 +466,6 @@
             <div class="kpi-label">Total Principal Invested</div>
             <div class="kpi-value num">${PlankartaFinance.formatINR(best.totalInvested)}</div>
             <div class="kpi-sub num">Over ${years} yrs (${inflationPct}% inflation)</div>
-          </div>
-          <div class="kpi-box emerald">
-            <div class="kpi-label">Spread (Highest vs Lowest)</div>
-            <div class="kpi-value num">+${PlankartaFinance.formatINR(diffVal)}</div>
-            <div class="kpi-sub">${best.shortName} vs ${lowest.shortName}</div>
           </div>
         `;
 
