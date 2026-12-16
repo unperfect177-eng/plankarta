@@ -10,8 +10,8 @@
     SG:{name:"Singapore",flag:"🇸🇬",currency:"SGD",symbol:"$",locale:"en-SG",market:"Singapore"},
     IN:{name:"India",flag:"🇮🇳",currency:"INR",symbol:"₹",locale:"en-IN",market:"India"}
   };
-  function getSelected() { return localStorage.getItem("plankarta_country") || ""; }
-  function setSelected(code) { if (!countries[code]) throw new Error("Unsupported country"); localStorage.setItem("plankarta_country",code); }
+  function getSelected() { return sessionStorage.getItem("plankarta_country") || ""; }
+  function setSelected(code) { if (!countries[code]) throw new Error("Unsupported country"); sessionStorage.setItem("plankarta_country",code); }
   function formatMoney(amount, code) {
     const country = countries[code || getSelected()];
     if (!country || !Number.isFinite(Number(amount))) return String(amount);
