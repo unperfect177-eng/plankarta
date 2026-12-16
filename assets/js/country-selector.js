@@ -29,6 +29,11 @@ function render(){
   if(offset>half)offset-=cards.length;
   if(offset< -half)offset+=cards.length;
   card.style.setProperty("--offset",offset);
+  const distance=Math.abs(offset);
+  card.style.setProperty("--card-scale",String(1-Math.min(distance,3)*.105));
+  card.style.setProperty("--card-opacity",String(1-Math.min(distance,3)*.19));
+  card.style.setProperty("--card-brightness",String(1-Math.min(distance,3)*.13));
+  card.style.setProperty("--card-z",String(20-distance*2));
   card.classList.toggle("is-active",offset===0);
   card.classList.toggle("is-hidden",Math.abs(offset)>3);
   card.setAttribute("aria-current",offset===0?"true":"false");
