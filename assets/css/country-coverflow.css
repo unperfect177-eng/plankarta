@@ -109,3 +109,45 @@
 @media(prefers-reduced-motion:reduce){
  .country-page-redesign *, .country-page-redesign *:before,.country-page-redesign *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Cinematic money-tree + deep-forest country picker */
+.country-page-redesign{background:#f3f5ef;color:#17372c}
+.country-page-redesign .country-top{border-color:#dce5dc}
+.country-page-redesign .country-visual-panel{background:linear-gradient(155deg,#edf2e8 0%,#e4eee3 58%,#d5e6d8 100%)}
+.country-page-redesign .landscape-sun{background:#dce9b9;box-shadow:0 0 70px #dce9b966}
+.country-page-redesign .landscape-art{filter:drop-shadow(0 12px 12px #345d3b18)}
+.country-page-redesign .landscape-tree{transform-origin:550px 330px;animation:tree-sway 9s ease-in-out infinite alternate}
+.country-page-redesign .money-note{transform-box:fill-box;transform-origin:center;animation:money-drift 13s ease-in-out infinite}
+.country-page-redesign .note-two{animation-delay:-4s;animation-duration:16s}
+.country-page-redesign .note-three{animation-delay:-8s;animation-duration:18s}
+.country-page-redesign .note-four{animation-delay:-2s;animation-duration:15s}
+@keyframes money-drift{0%,100%{translate:0 0;rotate:-5deg}35%{translate:8px -10px;rotate:7deg}70%{translate:-5px 12px;rotate:-9deg}}
+.country-page-redesign .country-picker-panel{background:radial-gradient(ellipse at 50% 35%,#174d3e 0%,#103b31 54%,#0b2c26 100%);border-radius:28px;padding:38px 28px 28px;box-shadow:0 24px 65px #173d2d24;color:#f3f7ef;overflow:hidden;position:relative}
+.country-page-redesign .country-picker-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff08,transparent 45%),radial-gradient(circle at 50% 0%,#83b58a18,transparent 42%)}
+.country-page-redesign .picker-heading,.country-page-redesign .country-orbit-wrap,.country-page-redesign .country-selected-note,.country-page-redesign .coverflow-pagination,.country-page-redesign .coverflow-hint,.country-page-redesign .picker-bottom-note{position:relative;z-index:1}
+.country-page-redesign .picker-eyebrow{color:#a4c9a7}
+.country-page-redesign .picker-heading h2{color:#f4f5e9}
+.country-page-redesign .picker-heading p{color:#b5c9bd}
+.country-page-redesign .country-orbit-line{border-color:#ffffff25}
+.country-page-redesign .country-card-circle{background:#eaf1e8;border-color:#d1e0d2;box-shadow:0 12px 30px #061d1838}
+.country-page-redesign .country-card-code{background:#194d3d;color:#eaf4e9;border-color:#eaf1e8}
+.country-page-redesign .country-card-name{color:#b4c9bd}
+.country-page-redesign .country-card.is-active .country-card-circle{background:#f5f8ec;border-color:#b5d88c;box-shadow:0 15px 36px #031c173d,0 0 0 7px #b5d88c30}
+.country-page-redesign .country-card.is-active .country-card-name{color:#e4f0d7}
+.country-page-redesign .coverflow-arrow{background:#1b5140;border-color:#47725b;color:#e5f1df}
+.country-page-redesign .coverflow-arrow:hover{background:#2b694f;border-color:#9ac78e}
+.country-page-redesign .orbit-arrow-caption,.country-page-redesign .coverflow-hint{color:#9bb7a7}
+.country-page-redesign .country-selected-note{color:#adc4b5}
+.country-page-redesign .country-selected-note strong{color:#d4eba9}
+.country-page-redesign .selected-note-dot{background:#b7df8d;box-shadow:0 0 0 4px #b7df8d24}
+.country-page-redesign .coverflow-dot{background:#557866}
+.country-page-redesign .coverflow-dot.active{background:#c2e69a}
+.country-continue{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:24px;width:min(260px,100%);margin:22px auto 0;padding:15px 22px;border:0;border-radius:999px;background:#c7e99c;color:#143b2c;font-size:13px;font-weight:850;letter-spacing:.04em;cursor:pointer;box-shadow:0 9px 24px #071f1830;transition:transform .2s,background .2s,box-shadow .2s}
+.country-continue span{font-size:18px;line-height:12px}
+.country-continue:hover{transform:translateY(-2px);background:#d8f2b3;box-shadow:0 13px 28px #071f1844}
+.country-continue:focus-visible{outline:2px solid #eff8df;outline-offset:4px}
+.country-page-redesign .picker-bottom-note{color:#769b88}
+.country-page-redesign .country-footer{border-color:#dce5dc;color:#91a096}
+@media(max-width:980px){.country-page-redesign .country-picker-panel{padding:32px 24px 25px}}
+@media(max-width:560px){.country-page-redesign .country-picker-panel{padding:28px 14px 22px;border-radius:22px}.country-continue{margin-top:18px;padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){.country-page-redesign .money-note{animation:none!important}}
