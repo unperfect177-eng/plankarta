@@ -1,57 +1,111 @@
-/* PLANKARTA country coverflow — Smooothy-powered */
-.country-coverflow-page{max-width:1320px}
-.country-coverflow{width:100%;margin:auto;min-height:530px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.coverflow-stage{position:relative;width:100%;height:410px;perspective:1450px;touch-action:pan-y;outline:none;overflow:hidden;isolation:isolate}
-.coverflow-stage:focus-visible{outline:2px solid #75edc4;outline-offset:8px;border-radius:20px}
-.coverflow-track{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;transform-style:preserve-3d;cursor:grab;user-select:none;will-change:transform}
+/* PLANKARTA — editorial split-screen country selector */
+.country-page-redesign{background:#f7f9f7;color:#172d27;min-height:100vh}
+.country-page-redesign .country-shell{width:min(1440px,100% - 64px);max-width:1440px;min-height:100vh;margin:0 auto;padding:0 0 18px;display:flex;flex-direction:column}
+.country-page-redesign .country-top{height:82px;min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfe8e1}
+.country-page-redesign .country-brand{color:#173b30;text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.13em;font-size:15px}
+.country-page-redesign .country-brand img{width:34px;height:34px;object-fit:contain}
+.country-header-note{font-size:10px;letter-spacing:.2em;color:#789087;font-weight:750}
+.country-page-redesign .sound-toggle{border:1px solid #d9e4dc;border-radius:30px;background:#fff;color:#45685a;padding:9px 15px;font-size:12px}
+.country-split-layout{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(480px,.97fr);gap:clamp(36px,6vw,100px);align-items:center;flex:1;padding:42px 4.5% 30px}
+.country-visual-panel{min-height:620px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-radius:28px;background:#edf4ef;padding:clamp(34px,5vw,68px) clamp(30px,4vw,58px) 25px}
+.country-visual-copy{position:relative;z-index:2;max-width:490px}
+.country-page-redesign .country-kicker,.picker-eyebrow{font-size:10px;letter-spacing:.22em;font-weight:800;color:#638a77}
+.country-visual-copy h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.055em;font-size:clamp(52px,6vw,84px);line-height:.99;margin:24px 0 22px;color:#183c30}
+.country-visual-copy h1 em{font-weight:400;color:#75a88f}
+.country-visual-copy p{max-width:330px;color:#60796c;font-size:15px;line-height:1.8;margin:0}
+.country-landscape{position:relative;min-height:285px;margin:0 -25px -10px}
+.landscape-sun{position:absolute;width:185px;height:185px;border-radius:50%;background:#d9e8bd;right:16%;top:5px;opacity:.9}
+.landscape-art{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+.landscape-tree{transform-origin:550px 330px;animation:tree-sway 7s ease-in-out infinite alternate}
+@keyframes tree-sway{from{transform:translate(460px,90px) rotate(-1deg)}to{transform:translate(460px,90px) rotate(1deg)}}
+.landscape-caption{position:absolute;left:28px;bottom:12px;color:#6d8c7b;font-family:Georgia,serif;font-style:italic;font-size:14px}
+.country-visual-index{display:flex;align-items:center;gap:12px;font-size:9px;font-weight:800;letter-spacing:.16em;color:#81988b}
+.country-visual-index>span:first-child{color:#3d8063}
+.index-line{width:42px;height:1px;background:#b8cabe}
+.country-picker-panel{padding:20px 0 15px;max-width:600px;width:100%;margin:0 auto}
+.picker-heading{text-align:center}
+.picker-heading h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(35px,4vw,52px);letter-spacing:-.045em;line-height:1.08;color:#183c30;margin:15px 0 12px}
+.picker-heading p{font-size:13px;line-height:1.7;color:#75877d;max-width:365px;margin:0 auto}
+.country-orbit-wrap{position:relative;margin:34px auto 0;max-width:570px}
+.country-orbit-line{position:absolute;left:9%;right:9%;top:48%;height:120px;border-top:1px solid #d8e5da;border-radius:50%;transform:rotate(-7deg);pointer-events:none}
+.coverflow-stage{position:relative;width:100%;height:245px;perspective:1000px;touch-action:pan-y;outline:none;overflow:hidden;isolation:isolate}
+.coverflow-stage:focus-visible{outline:2px solid #6da98a;outline-offset:5px;border-radius:18px}
+.coverflow-track{position:absolute;inset:0;display:flex;align-items:center;overflow:visible;transform-style:preserve-3d;cursor:grab;user-select:none;will-change:transform}
 .coverflow-track:active{cursor:grabbing}
-.country-slide{position:relative;flex:0 0 clamp(220px,25vw,300px);height:365px;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;will-change:transform}
-.country-card{--depth-rotate:0deg;--depth-scale:1;--depth-opacity:1;--depth-brightness:1;position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;overflow:hidden;border:1px solid #7293ae88;border-radius:25px;background:#102d4b;color:#fff;text-align:left;box-shadow:0 24px 65px #020b18a8;cursor:pointer;transform:rotateY(var(--depth-rotate)) scale(var(--depth-scale));opacity:var(--depth-opacity);filter:brightness(var(--depth-brightness));transition:transform .12s linear,opacity .12s linear,filter .12s linear,box-shadow .35s ease,border-color .35s ease;backface-visibility:hidden}
-.country-card.is-active{border-color:#8dffdb;box-shadow:0 28px 85px #020b18c9,0 0 0 2px #8dffdb55,0 0 48px #5de6c944}
-.country-card:hover{box-shadow:0 30px 85px #020b18d9,0 0 35px #5de6c966}
-.country-card:focus-visible{outline:3px solid #8dffdb;outline-offset:5px}
-.country-card-art{height:57%;flex:0 0 57%;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#174d6b,#0b203a)}
-.country-card-art:before,.country-card-art:after{content:"";position:absolute;border:1px solid #d5fbff35;border-radius:50%;width:270px;height:270px;transform:rotate(-24deg) scaleX(1.3)}
-.country-card-art:after{width:205px;height:205px;transform:rotate(35deg) scaleX(1.5)}
-.country-card-glow{position:absolute;width:210px;height:210px;border-radius:50%;background:#a1f6e722;filter:blur(28px)}
-.country-card-flag{position:relative;z-index:1;font-size:5.5rem;filter:drop-shadow(0 12px 22px #00101c88);transform:translateY(-2px)}
-.country-card-code{position:absolute;right:19px;bottom:12px;font-size:3rem;font-weight:900;letter-spacing:.08em;color:#ffffff1a}
-.art-us{background:linear-gradient(145deg,#244d77,#10223f 72%)}
-.art-ae{background:linear-gradient(145deg,#6a563a,#1d3146 72%)}
-.art-gb{background:linear-gradient(145deg,#354b78,#17233f 72%)}
-.art-ca{background:linear-gradient(145deg,#6d3c49,#1d2c45 72%)}
-.art-au{background:linear-gradient(145deg,#315c79,#142d4b 72%)}
-.art-sg{background:linear-gradient(145deg,#7a4548,#1c2947 72%)}
-.art-in{background:linear-gradient(145deg,#8a633b,#173b4d 72%)}
-.country-card-info{height:43%;flex:1;padding:1.1rem 1.25rem;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(160deg,#163b5b,#0b2039)}
-.country-card-label{font-size:.62rem;font-weight:800;letter-spacing:.18em;color:#77e5c2;margin-bottom:.3rem}
-.country-card-info strong{font-size:1.22rem;line-height:1.25;min-height:2.5rem;color:#fff}
-.country-card-currency{font-size:.82rem;color:#b9d2e4;margin-top:.35rem}
-.country-card-currency b{color:#70dcb9;padding:0 .2rem}
-.country-card-action{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:.65rem;border-top:1px solid #ffffff20;font-size:.78rem;font-weight:700;color:#9cebd5}
-.country-card-action span{font-size:1.15rem}
-.coverflow-controls{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-top:.1rem}
-.coverflow-arrow{width:42px;height:42px;border:1px solid #6b8da8;border-radius:50%;background:#102e4d;color:#fff;font-size:1.3rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.coverflow-arrow:hover{background:#1c5263;border-color:#8dffdb;transform:scale(1.06)}
-.coverflow-pagination{display:flex;align-items:center;gap:.48rem}
-.coverflow-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#7390a8;cursor:pointer;transition:width .25s,background .25s}
-.coverflow-dot.active{width:24px;background:#8dffdb}
-.coverflow-hint{font-size:.76rem;color:#9eb9cf;margin:.65rem 0 0}
-.country-coverflow-page .country-footnote{margin:.35rem 0}
-.country-coverflow-page .country-intro{margin-bottom:.25rem}
-.country-coverflow-page .country-footer{padding-top:.3rem}
-.country-page.is-selecting .country-card:not(.selected){opacity:0;filter:blur(8px);transform:scale(.55);pointer-events:none}
-.country-page.is-selecting .country-card.selected{z-index:30;transform:scale(1.12);border-color:#8dffdb}
-@media(max-width:760px){
- .country-coverflow{min-height:500px}
- .coverflow-stage{height:365px;perspective:1100px}
- .country-slide{flex-basis:clamp(205px,66vw,260px);height:330px}
- .country-card-art{height:54%;flex-basis:54%}
- .country-card-flag{font-size:4.7rem}
- .country-card-info{height:46%;padding:.85rem 1rem}
- .country-card-info strong{font-size:1.08rem}
- .country-card-code{font-size:2.5rem}
- .coverflow-controls{margin-top:.2rem}
+.country-slide{position:relative;flex:0 0 174px;height:220px;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;will-change:transform}
+.country-card{--circle-scale:1;--circle-opacity:1;--circle-rotate:0deg;position:relative;width:100%;height:100%;border:0;background:transparent;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;cursor:pointer;opacity:var(--circle-opacity);transform:scale(var(--circle-scale)) rotate(var(--circle-rotate));transition:transform .16s linear,opacity .16s linear;backface-visibility:hidden}
+.country-card-circle{width:116px;height:116px;border:1px solid #d7e5da;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:#fff;box-shadow:0 12px 30px #234c3510;transition:box-shadow .3s,border-color .3s,background .3s}
+.country-card-flag{font-size:43px;filter:drop-shadow(0 5px 7px #163f2a18);line-height:1}
+.country-card-code{position:absolute;right:1px;bottom:3px;width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#edf5ef;color:#547b66;border:2px solid #fff;font-size:9px;font-weight:850;letter-spacing:.04em}
+.country-card-name{font-size:12px;font-weight:700;white-space:nowrap;color:#75877d;transition:color .25s}
+.country-card.is-active .country-card-circle{border-color:#6ba985;background:#f8fcf8;box-shadow:0 15px 36px #3d785322,0 0 0 7px #dcece1}
+.country-card.is-active .country-card-name{color:#244d39;font-size:13px}
+.country-card:focus-visible{outline:2px solid #6ba985;outline-offset:5px;border-radius:16px}
+.art-us{background:linear-gradient(145deg,#fff,#edf3f8)}
+.art-ae{background:linear-gradient(145deg,#fff,#f4efe6)}
+.art-gb{background:linear-gradient(145deg,#fff,#eef0f8)}
+.art-ca{background:linear-gradient(145deg,#fff,#f8eded)}
+.art-au{background:linear-gradient(145deg,#fff,#edf4f8)}
+.art-sg{background:linear-gradient(145deg,#fff,#f8eeee)}
+.art-in{background:linear-gradient(145deg,#fff,#eff5eb)}
+.country-orbit-arrows{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px}
+.coverflow-arrow{width:42px;height:42px;border:1px solid #d4e2d7;border-radius:50%;background:#fff;color:#426b54;font-size:19px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.coverflow-arrow:hover{background:#eaf3ec;border-color:#82b397;transform:scale(1.06)}
+.orbit-arrow-caption{font-size:9px;letter-spacing:.19em;font-weight:800;color:#91a398}
+.country-selected-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px 0 15px;color:#829187;font-size:11px}
+.country-selected-note strong{color:#3d7656;font-weight:800}
+.selected-note-dot{width:6px;height:6px;border-radius:50%;background:#65a77e;box-shadow:0 0 0 4px #e2efe5}
+.coverflow-pagination{display:flex;align-items:center;justify-content:center;gap:7px}
+.coverflow-dot{width:6px;height:6px;padding:0;border:0;border-radius:99px;background:#c9d8cd;cursor:pointer;transition:width .25s,background .25s}
+.coverflow-dot.active{width:22px;background:#6da985}
+.coverflow-hint{text-align:center;font-size:11px;color:#98a59c;margin:12px 0 0}
+.picker-bottom-note{display:flex;justify-content:center;gap:9px;margin-top:36px;font-size:8px;letter-spacing:.14em;font-weight:750;color:#a0ada4}
+.country-page-redesign .country-footer{padding:14px 0 0;border-top:1px solid #e1e9e3;text-align:center;color:#9aa79e;font-size:10px;letter-spacing:.04em}
+.country-page-redesign .country-footer span{padding:0 5px;color:#75a88f}
+.country-page-redesign .country-transition{background:#f4f8f4;color:#183c30}
+.country-page-redesign .transition-orb{background:#dcece1}
+.country-page-redesign .country-page.is-selecting .country-card:not(.selected){opacity:0;filter:blur(7px);transform:scale(.5)}
+.country-page-redesign.is-selecting .country-card.selected .country-card-circle{border-color:#6ba985;box-shadow:0 0 0 10px #dcece1,0 20px 55px #234c3530}
+@media(max-width:980px){
+ .country-page-redesign .country-shell{width:min(100% - 36px,760px)}
+ .country-split-layout{grid-template-columns:1fr;gap:22px;padding:24px 0 22px}
+ .country-visual-panel{min-height:440px;padding:34px 36px 20px}
+ .country-visual-copy h1{font-size:64px}
+ .country-landscape{min-height:180px;margin-top:-8px}
+ .country-picker-panel{max-width:620px}
+ .picker-bottom-note{margin-top:24px}
 }
-@media(max-width:380px){.coverflow-stage{height:345px}.country-slide{height:315px;flex-basis:205px}.country-card-info{padding:.7rem .85rem}}
-@media(prefers-reduced-motion:reduce){.country-card,.coverflow-arrow,.coverflow-dot{transition:none!important}}
+@media(max-width:560px){
+ .country-page-redesign .country-shell{width:calc(100% - 28px)}
+ .country-page-redesign .country-top{height:68px;min-height:68px}
+ .country-header-note{display:none}
+ .country-page-redesign .country-brand{font-size:13px}
+ .country-page-redesign .sound-toggle{padding:8px 11px}
+ .country-split-layout{padding-top:16px;gap:18px}
+ .country-visual-panel{min-height:350px;border-radius:22px;padding:27px 25px 17px}
+ .country-visual-copy h1{font-size:51px;margin:17px 0 13px}
+ .country-visual-copy p{font-size:13px;max-width:270px}
+ .country-landscape{min-height:145px;margin:0 -15px -5px}
+ .landscape-sun{width:115px;height:115px;right:18%;top:0}
+ .landscape-caption{font-size:11px;left:18px}
+ .country-visual-index{font-size:8px}
+ .picker-heading h2{font-size:37px}
+ .picker-heading p{font-size:12px;max-width:300px}
+ .country-orbit-wrap{margin-top:20px}
+ .coverflow-stage{height:195px}
+ .country-slide{flex-basis:126px;height:185px}
+ .country-card{gap:10px;padding:8px 3px}
+ .country-card-circle{width:88px;height:88px}
+ .country-card-flag{font-size:33px}
+ .country-card-code{width:26px;height:26px;font-size:8px}
+ .country-card-name{font-size:10px}
+ .country-card.is-active .country-card-name{font-size:11px}
+ .country-orbit-arrows{margin-top:0;gap:16px}
+ .coverflow-arrow{width:38px;height:38px}
+ .country-selected-note{margin:17px 0 12px}
+ .picker-bottom-note{font-size:7px;gap:6px;margin-top:22px}
+ .country-page-redesign .country-footer{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .country-page-redesign *, .country-page-redesign *:before,.country-page-redesign *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
