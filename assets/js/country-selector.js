@@ -1,208 +1,28 @@
 import Core from "https://cdn.jsdelivr.net/npm/smooothy@0.0.35/+esm";
-
-(function () {
-  "use strict";
-
-  const cards = Array.from(document.querySelectorAll(".country-card"));
-  const slides = Array.from(document.querySelectorAll(".country-slide"));
-  const stage = document.getElementById("country-coverflow");
-  const track = document.querySelector(".coverflow-track");
-  const prev = document.getElementById("country-prev");
-  const next = document.getElementById("country-next");
-  const pagination = document.getElementById("country-pagination");
-  const overlay = document.getElementById("country-transition");
-  const title = document.getElementById("transition-title");
-  const flag = document.getElementById("transition-flag");
-  const soundBtn = document.getElementById("sound-toggle");
-
-  if (!cards.length || !track || !window.PlankartaCountries) return;
-
-  let activeIndex = Math.max(0, cards.findIndex(card => card.dataset.country === "IN"));
-  let audioContext = null;
-  let soundOn = false;
-  let pointerStart = null;
-  let dragged = false;
-  let rafId = 0;
-  let selecting = false;
-
-  function tone(freq, duration, volume) {
-    if (!soundOn) return;
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      audioContext = audioContext || new Ctx();
-      if (audioContext.state === "suspended") audioContext.resume();
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, audioContext.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioContext.currentTime + duration);
-      gain.gain.setValueAtTime(volume, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioContext.destination);
-      osc.start();
-      osc.stop(audioContext.currentTime + duration);
-    } catch (error) {}
-  }
-
-  function renderDots() {
-    pagination.innerHTML = "";
-    cards.forEach((card, index) => {
-      const country = window.PlankartaCountries.get(card.dataset.country);
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "coverflow-dot" + (index === activeIndex ? " active" : "");
-      dot.setAttribute("aria-label", "Show " + country.name);
-      dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
-      dot.addEventListener("click", () => slider.goToIndex(index));
-      pagination.appendChild(dot);
-    });
-  }
-
-  function setActive(index, playTone) {
-    activeIndex = (index + cards.length) % cards.length;
-    cards.forEach((card, i) => {
-      const active = i === activeIndex;
-      card.classList.toggle("is-active", active);
-      card.setAttribute("aria-current", active ? "true" : "false");
-      card.tabIndex = active ? 0 : -1;
-    });
-    renderDots();
-    if (playTone) tone(440 + activeIndex * 22, .1, .012);
-  }
-
-  function updateDepth() {
-    if (selecting) return;
-    const stageRect = stage.getBoundingClientRect();
-    const center = stageRect.left + stageRect.width / 2;
-    slides.forEach((slide, index) => {
-      const card = cards[index];
-      const rect = slide.getBoundingClientRect();
-      let offset = (rect.left + rect.width / 2 - center) / Math.max(rect.width, 1);
-      if (offset > cards.length / 2) offset -= cards.length;
-      if (offset < -cards.length / 2) offset += cards.length;
-      const distance = Math.abs(offset);
-      const scale = Math.max(.76, 1 - Math.min(distance, 2.5) * .105);
-      const opacity = Math.max(.16, 1 - Math.min(distance, 3) * .24);
-      card.style.setProperty("--depth-rotate", (-offset * 27) + "deg");
-      card.style.setProperty("--depth-scale", String(scale));
-      card.style.setProperty("--depth-opacity", String(opacity));
-      card.style.setProperty("--depth-brightness", String(Math.max(.58, 1 - distance * .14)));
-      slide.style.zIndex = String(100 - Math.round(distance * 10));
-      card.setAttribute("aria-hidden", distance > 2.1 ? "true" : "false");
-    });
-  }
-
-  const slider = new Core(track, {
-    infinite: true,
-    snap: true,
-    variableWidth: true,
-    scrollInput: false,
-    lerpFactor: .12,
-    dragSensitivity: .005,
-    snapStrength: .1,
-    speedDecay: .88,
-    setOffset: ({ wrapperWidth }) => wrapperWidth / 2,
-    onSlideChange: current => setActive(current, true),
-    onUpdate: updateDepth
-  });
-
-  function animate() {
-    slider.update();
-    rafId = requestAnimationFrame(animate);
-  }
-
-  setActive(activeIndex, false);
-  slider.goToIndex(activeIndex);
-  animate();
-
-  prev.addEventListener("click", () => slider.goToPrev());
-  next.addEventListener("click", () => slider.goToNext());
-
-  stage.addEventListener("keydown", event => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      slider.goToPrev();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      slider.goToNext();
-    } else if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      choose(cards[activeIndex]);
-    }
-  });
-
-  stage.addEventListener("pointerdown", event => {
-    pointerStart = { x: event.clientX, y: event.clientY };
-    dragged = false;
-  }, { passive: true });
-
-  stage.addEventListener("pointermove", event => {
-    if (!pointerStart) return;
-    if (Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 9) dragged = true;
-  }, { passive: true });
-
-  stage.addEventListener("pointerup", () => {
-    if (dragged) setTimeout(() => { dragged = false; }, 100);
-    pointerStart = null;
-  }, { passive: true });
-
-  stage.addEventListener("pointercancel", () => {
-    pointerStart = null;
-    dragged = false;
-  }, { passive: true });
-
-  cards.forEach(card => {
-    card.addEventListener("click", event => {
-      if (dragged) {
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
-      const index = cards.indexOf(card);
-      if (index !== activeIndex) {
-        slider.goToIndex(index);
-        return;
-      }
-      choose(card);
-    });
-  });
-
-  function choose(card) {
-    const code = card.dataset.country;
-    const country = window.PlankartaCountries.get(code);
-    if (!country || selecting) return;
-    selecting = true;
-    window.PlankartaCountries.setSelected(code);
-    sessionStorage.setItem("plankarta_country_session", "1");
-    cards.forEach(item => item.classList.toggle("selected", item === card));
-    document.body.classList.add("is-selecting");
-    flag.textContent = country.flag;
-    title.textContent = "Welcome to PLANKARTA " + country.name;
-    overlay.classList.add("active");
-    overlay.setAttribute("aria-hidden", "false");
-    tone(392, .2, .04);
-    setTimeout(() => tone(523, .24, .04), 170);
-    setTimeout(() => tone(659, .32, .035), 360);
-    setTimeout(() => {
-      window.location.href = code === "IN" ? "index.html" : "country-experience.html";
-    }, 1650);
-  }
-
-  soundBtn.addEventListener("click", () => {
-    soundOn = !soundOn;
-    soundBtn.setAttribute("aria-pressed", String(soundOn));
-    soundBtn.innerHTML = soundOn ? "♫ <span>Sound on</span>" : "♫ <span>Sound off</span>";
-    if (soundOn) {
-      tone(523, .18, .035);
-      setTimeout(() => tone(659, .22, .03), 130);
-    }
-  });
-
-  window.addEventListener("resize", updateDepth, { passive: true });
-  window.addEventListener("pagehide", () => {
-    cancelAnimationFrame(rafId);
-    slider.destroy();
-  }, { once: true });
+(function(){
+"use strict";
+const cards=[...document.querySelectorAll(".country-card")],slides=[...document.querySelectorAll(".country-slide")];
+const stage=document.getElementById("country-coverflow"),track=document.querySelector(".coverflow-track");
+const prev=document.getElementById("country-prev"),next=document.getElementById("country-next");
+const pagination=document.getElementById("country-pagination"),currentName=document.getElementById("country-current-name");
+const overlay=document.getElementById("country-transition"),title=document.getElementById("transition-title"),flag=document.getElementById("transition-flag"),soundBtn=document.getElementById("sound-toggle");
+if(!cards.length||!track||!window.PlankartaCountries)return;
+let activeIndex=Math.max(0,cards.findIndex(c=>c.dataset.country==="IN")),rafId=0,selecting=false,soundOn=false,audioContext=null,dragged=false,pointerStart=null;
+function tone(freq,duration,volume){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioContext=audioContext||new C();if(audioContext.state==="suspended")audioContext.resume();const o=audioContext.createOscillator(),g=audioContext.createGain();o.type="sine";o.frequency.setValueAtTime(freq,audioContext.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.3,audioContext.currentTime+duration);g.gain.setValueAtTime(volume,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+duration);}catch(e){}}
+function renderDots(){pagination.innerHTML="";cards.forEach((card,i)=>{const country=window.PlankartaCountries.get(card.dataset.country),dot=document.createElement("button");dot.type="button";dot.className="coverflow-dot"+(i===activeIndex?" active":"");dot.setAttribute("aria-label","Show "+country.name);dot.setAttribute("aria-current",i===activeIndex?"true":"false");dot.addEventListener("click",()=>slider.goToIndex(i));pagination.appendChild(dot);});}
+function setActive(i,play){activeIndex=(i+cards.length)%cards.length;cards.forEach((c,n)=>{const active=n===activeIndex;c.classList.toggle("is-active",active);c.setAttribute("aria-current",active?"true":"false");c.tabIndex=active?0:-1;});const country=window.PlankartaCountries.get(cards[activeIndex].dataset.country);if(currentName)currentName.textContent=country.name;renderDots();if(play)tone(440+activeIndex*20,.1,.012);}
+function updateDepth(){if(selecting)return;const center=stage.getBoundingClientRect().left+stage.clientWidth/2;slides.forEach((slide,i)=>{const r=slide.getBoundingClientRect(),offset=(r.left+r.width/2-center)/Math.max(r.width,1),d=Math.abs(offset),scale=Math.max(.68,1-Math.min(d,2.2)*.17),opacity=Math.max(.2,1-Math.min(d,2.8)*.3),card=cards[i];card.style.setProperty("--circle-scale",scale);card.style.setProperty("--circle-opacity",opacity);card.style.setProperty("--circle-rotate",(-offset*8)+"deg");slide.style.zIndex=String(100-Math.round(d*10));card.setAttribute("aria-hidden",d>1.7?"true":"false");});}
+const slider=new Core(track,{infinite:true,snap:true,variableWidth:true,lerpFactor:.13,dragSensitivity:.005,snapStrength:.12,speedDecay:.88,setOffset:({wrapperWidth})=>wrapperWidth/2,onSlideChange:i=>setActive(i,true),onUpdate:updateDepth});
+function frame(){slider.update();rafId=requestAnimationFrame(frame);}
+setActive(activeIndex,false);slider.goToIndex(activeIndex);frame();
+prev.addEventListener("click",()=>slider.goToPrev());next.addEventListener("click",()=>slider.goToNext());
+stage.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();slider.goToPrev();}else if(e.key==="ArrowRight"){e.preventDefault();slider.goToNext();}else if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(cards[activeIndex]);}});
+stage.addEventListener("pointerdown",e=>{pointerStart={x:e.clientX,y:e.clientY};dragged=false;},{passive:true});
+stage.addEventListener("pointermove",e=>{if(pointerStart&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>9)dragged=true;},{passive:true});
+stage.addEventListener("pointerup",()=>{if(dragged)setTimeout(()=>dragged=false,100);pointerStart=null;},{passive:true});
+stage.addEventListener("pointercancel",()=>{pointerStart=null;dragged=false;},{passive:true});
+cards.forEach(card=>card.addEventListener("click",e=>{if(dragged){e.preventDefault();e.stopPropagation();return;}const i=cards.indexOf(card);if(i!==activeIndex){slider.goToIndex(i);return;}choose(card);}));
+function choose(card){const code=card.dataset.country,country=window.PlankartaCountries.get(code);if(!country||selecting)return;selecting=true;window.PlankartaCountries.setSelected(code);sessionStorage.setItem("plankarta_country_session","1");cards.forEach(c=>c.classList.toggle("selected",c===card));document.body.classList.add("is-selecting");flag.textContent=country.flag;title.textContent="Welcome to PLANKARTA "+country.name;overlay.classList.add("active");overlay.setAttribute("aria-hidden","false");tone(392,.2,.04);setTimeout(()=>tone(523,.24,.04),170);setTimeout(()=>tone(659,.32,.035),360);setTimeout(()=>{window.location.href=code==="IN"?"index.html":"country-experience.html";},1650);}
+soundBtn.addEventListener("click",()=>{soundOn=!soundOn;soundBtn.setAttribute("aria-pressed",String(soundOn));soundBtn.innerHTML=soundOn?"♫ <span>Sound on</span>":"♫ <span>Sound off</span>";if(soundOn){tone(523,.18,.035);setTimeout(()=>tone(659,.22,.03),130);}});
+window.addEventListener("resize",updateDepth,{passive:true});window.addEventListener("pagehide",()=>{cancelAnimationFrame(rafId);slider.destroy();},{once:true});
 })();
