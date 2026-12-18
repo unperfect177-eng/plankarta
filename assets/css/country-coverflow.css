@@ -174,3 +174,41 @@
  .country-picker-panel{padding:26px 14px 20px}
  .picker-heading h2{font-size:clamp(32px,8vw,38px)}
 }
+
+
+/* Mobile polish: enlarge the money tree artwork and give it breathing room */
+@media(max-width:560px){
+ .country-page-redesign .country-visual-panel{
+   min-height:420px;
+   padding-bottom:18px;
+ }
+ .country-page-redesign .country-landscape{
+   min-height:215px;
+   margin:4px -15px -5px;
+ }
+ .country-page-redesign .landscape-art{
+   transform:scale(1.42);
+   transform-origin:65% 48%;
+ }
+ .country-page-redesign .landscape-sun{
+   width:132px;
+   height:132px;
+   right:13%;
+   top:8px;
+ }
+ .country-page-redesign .landscape-caption{
+   left:18px;
+   bottom:8px;
+   z-index:2;
+ }
+ .country-page-redesign .country-visual-index{
+   position:relative;
+   z-index:3;
+ }
+ .country-page-redesign .country-picker-panel{
+   padding-top:30px;
+ }
+ .country-page-redesign .coverflow-stage{
+   height:205px;
+ }
+}
