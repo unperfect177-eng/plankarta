@@ -365,3 +365,13 @@
 @media(prefers-reduced-motion:reduce){
  .country-page-redesign .landscape-tree,.country-page-redesign .money-note{animation:none!important}
 }
+
+
+/* 3D orbit coverflow motion inspired by the supplied reference recording */
+.country-page-redesign .coverflow-stage{perspective:1050px!important;perspective-origin:50% 46%!important;overflow:hidden!important;}
+.country-page-redesign .coverflow-track{transform-style:preserve-3d!important;}
+.country-page-redesign .country-slide{transform-style:preserve-3d!important;transition:transform .32s cubic-bezier(.2,.7,.2,1);backface-visibility:visible!important;}
+.country-page-redesign .country-card{transform-style:preserve-3d!important;backface-visibility:hidden!important;}
+.country-page-redesign .country-card-circle{transform:translateZ(12px);}
+.country-page-redesign .country-card.is-active .country-card-circle{box-shadow:0 18px 42px #001b1648,0 0 0 8px #d6ed9b24,0 0 42px #d6ed9b55!important;}
+@media(max-width:760px){.country-page-redesign .coverflow-stage{perspective:850px!important}.country-page-redesign .country-slide{transition:transform .26s ease-out}}
