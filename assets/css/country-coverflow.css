@@ -375,3 +375,92 @@
 .country-page-redesign .country-card-circle{transform:translateZ(12px);}
 .country-page-redesign .country-card.is-active .country-card-circle{box-shadow:0 18px 42px #001b1648,0 0 0 8px #d6ed9b24,0 0 42px #d6ed9b55!important;}
 @media(max-width:760px){.country-page-redesign .coverflow-stage{perspective:850px!important}.country-page-redesign .country-slide{transition:transform .26s ease-out}}
+
+
+/* PLANKARTA colour refresh — midnight sapphire, porcelain and champagne */
+.country-page-redesign{
+ background:#111a2d!important;
+ color:#f7f4ec!important;
+}
+.country-page-redesign .country-shell{
+ background:linear-gradient(135deg,#111a2d 0%,#1b2943 54%,#101a2d 100%)!important;
+}
+.country-page-redesign .country-top{border-color:#ffffff20!important}
+.country-page-redesign .country-brand{color:#fbf8f0!important}
+.country-header-note{color:#b7c3d8!important}
+.country-page-redesign .sound-toggle{
+ background:#ffffff0d!important;color:#f2eee5!important;border-color:#ffffff30!important;
+}
+.country-page-redesign .country-visual-panel{
+ background:
+  radial-gradient(ellipse at 76% 70%,#f0c77b55 0%,transparent 30%),
+  linear-gradient(145deg,#f4eee2 0%,#e8e1d5 54%,#d4d9dc 100%)!important;
+ box-shadow:0 24px 80px #050b18a8!important;
+}
+.country-page-redesign .country-kicker{color:#6c7180!important}
+.country-visual-copy h1{color:#202b43!important}
+.country-visual-copy h1 em{color:#8a6a42!important}
+.country-visual-copy p{color:#596476!important}
+.country-page-redesign .landscape-sun{background:#f0d49c!important;box-shadow:0 0 90px #e8c77b70!important}
+.country-page-redesign .landscape-art{filter:drop-shadow(0 16px 20px #29334a25)!important}
+.country-page-redesign .country-visual-index{color:#657084!important}
+.country-page-redesign .country-visual-index>span:first-child{color:#9b7441!important}
+.country-page-redesign .index-line{background:#b8a98f!important}
+.country-page-redesign .country-picker-panel{
+ background:
+  radial-gradient(ellipse at 50% 12%,#344d78 0%,#253b61 38%,#172743 76%,#121e34 100%)!important;
+ border-color:#ffffff25!important;
+ box-shadow:0 24px 80px #050b18a8!important;
+}
+.country-page-redesign .country-picker-panel:before{
+ background:radial-gradient(circle at 50% 42%,#d6c08a18,transparent 58%)!important;
+}
+.country-page-redesign .picker-eyebrow{color:#e2c995!important}
+.country-page-redesign .picker-heading h2{color:#fffaf0!important}
+.country-page-redesign .picker-heading p{color:#c6d0df!important}
+.country-page-redesign .country-orbit-line{border-color:#ffffff28!important}
+.country-page-redesign .country-card-circle{
+ background:linear-gradient(145deg,#fffdf6,#e4e8ee)!important;
+ border-color:#ffffffa8!important;
+ box-shadow:0 16px 35px #07132965!important;
+}
+.country-page-redesign .country-card-code{
+ background:#263c60!important;color:#fff8e9!important;border-color:#f7f2e8!important;
+}
+.country-page-redesign .country-card-name{color:#d1d9e6!important}
+.country-page-redesign .country-card.is-active .country-card-circle{
+ background:#fffaf0!important;border:2px solid #e8c987!important;
+ box-shadow:0 0 0 8px #e8c98730,0 0 44px #e8c98770!important;
+}
+.country-page-redesign .country-card.is-active .country-card-name{color:#fff2d8!important}
+.country-page-redesign .coverflow-arrow{
+ background:#ffffff12!important;border-color:#c4d1e555!important;color:#fff8ed!important;
+}
+.country-page-redesign .coverflow-arrow:hover{
+ background:#ffffff25!important;border-color:#e8c987!important;
+}
+.country-page-redesign .orbit-arrow-caption{color:#c3cede!important}
+.country-page-redesign .country-selected-note{color:#c7d1df!important}
+.country-page-redesign .country-selected-note strong{color:#f0d69f!important}
+.country-page-redesign .selected-note-dot{
+ background:#e9c987!important;box-shadow:0 0 0 5px #e9c98730!important;
+}
+.country-page-redesign .coverflow-dot{background:#7184a2!important}
+.country-page-redesign .coverflow-dot.active{background:#f0d69f!important}
+.country-page-redesign .coverflow-hint{color:#bac7d9!important}
+.country-page-redesign .country-continue{
+ background:linear-gradient(180deg,#f1d9a7,#d9b875)!important;
+ color:#26334a!important;border-color:#fff0cf!important;
+ box-shadow:0 12px 34px #070f1f66,inset 0 1px #ffffffb0!important;
+}
+.country-page-redesign .country-continue:hover{
+ background:linear-gradient(180deg,#ffebc0,#e8c987)!important;
+}
+.country-page-redesign .picker-bottom-note{color:#aebed2!important}
+.country-page-redesign .country-footer{border-color:#ffffff20!important;color:#aab8cb!important}
+.country-page-redesign .country-footer span{color:#e8c987!important}
+.country-page-redesign .country-transition{background:#172743!important;color:#fff8ed!important}
+.country-page-redesign .transition-orb{background:#344d78!important}
+@media(max-width:760px){
+ .country-page-redesign .country-shell{background:linear-gradient(160deg,#111a2d,#1b2943 60%,#101a2d)!important}
+}
