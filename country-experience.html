@@ -63,7 +63,7 @@ body.regional-app{margin:0;background:var(--reg-bg);color:var(--reg-ink);font-fa
 <button class="reg-tab" type="button" data-mode="goal" aria-selected="false">Goal planner</button>
 <button class="reg-tab" type="button" data-mode="compare" aria-selected="false">Scenario comparison</button>
 </div>
-<div class="reg-field"><label for="reg-amount" id="amount-label">Monthly contribution</label><input id="reg-amount" type="number" min="1" step="100" value="500"></div>
+<div class="reg-field" id="contribution-field"><label for="reg-amount" id="amount-label">Monthly contribution</label><input id="reg-amount" type="number" min="1" step="100" value="500"></div><div class="reg-field" id="frequency-field"><label for="reg-frequency">Contribution type</label><select id="reg-frequency"><option value="monthly">Monthly contribution</option><option value="annual">Annual contribution</option><option value="lump">One-time investment</option></select></div>
 <div class="reg-field" id="goal-field" hidden><label for="reg-target">Target amount</label><input id="reg-target" type="number" min="1" step="1000" value="100000"></div>
 <div class="reg-field"><label for="reg-years">Time horizon (years)</label><input id="reg-years" type="number" min="1" max="60" value="15"></div>
 <div class="reg-field"><label for="reg-rate">Assumed annual return (%)</label><input id="reg-rate" type="number" min="-50" max="50" step=".1" value="6"></div>
@@ -106,20 +106,22 @@ document.getElementById("reg-products").innerHTML=p.products.map(x=>'<article cl
 document.getElementById("reg-rules").innerHTML=p.rules.map((x,i)=>'<div class="reg-rule"><div class="reg-rule-mark">'+(i+1)+'</div><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>').join("");
 document.getElementById("reg-sources").innerHTML=p.sources.map(x=>'<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+' ↗</a>').join("");
 let mode="growth";const $=id=>document.getElementById(id);
-function futureValue(monthly,rate,years){const n=years*12,r=Math.pow(1+rate/100,1/12)-1;return r===0?monthly*n:monthly*(Math.pow(1+r,n)-1)/r;}
+function futureValue(amount,rate,years,frequency){const annual=rate/100,n=frequency==="lump"?1:frequency==="annual"?years:years*12,periodRate=frequency==="lump"?Math.pow(1+annual,years)-1:frequency==="annual"?annual:Math.pow(1+annual,1/12)-1;if(frequency==="lump")return amount*Math.pow(1+annual,years);return periodRate===0?amount*n:amount*(Math.pow(1+periodRate,n)-1)/periodRate;}
 function calculate(){
-const amount=Math.max(0,Number($("reg-amount").value)||0),years=Math.min(60,Math.max(1,Number($("reg-years").value)||1)),inflation=Math.max(0,Number($("reg-inflation").value)||0),rate=Number($("reg-rate").value)||0,invested=amount*years*12;
+const amount=Math.max(0,Number($("reg-amount").value)||0),years=Math.min(60,Math.max(1,Number($("reg-years").value)||1)),inflation=Math.max(0,Number($("reg-inflation").value)||0),rate=Number($("reg-rate").value)||0,frequency=$("reg-frequency").value,periods=frequency==="lump"?1:frequency==="annual"?years:years*12,invested=amount*periods;
 let value,detail,label;
 if(mode==="goal"){const target=Math.max(0,Number($("reg-target").value)||0),r=Math.pow(1+rate/100,1/12)-1,n=years*12;value=r===0?target/n:target*r/(Math.pow(1+r,n)-1);label="ESTIMATED MONTHLY CONTRIBUTION NEEDED";detail="Total contributions: "+fmt(value*n)+" · Target: "+fmt(target);}
-else if(mode==="compare"){const second=Number($("reg-rate2").value)||0,one=futureValue(amount,rate,years),two=futureValue(amount,second,years);value=one;label="SCENARIO COMPARISON";detail="Scenario A ("+rate.toFixed(1)+"%): "+fmt(one)+" · Scenario B ("+second.toFixed(1)+"%): "+fmt(two);}
-else{value=futureValue(amount,rate,years);label="PROJECTED FUTURE VALUE";detail="Total contributions: "+fmt(invested)+" · Estimated growth: "+fmt(value-invested);}
+else if(mode==="compare"){const second=Number($("reg-rate2").value)||0,one=futureValue(amount,rate,years,frequency),two=futureValue(amount,second,years,frequency);value=one;label="SCENARIO COMPARISON";detail="Scenario A ("+rate.toFixed(1)+"%): "+fmt(one)+" · Scenario B ("+second.toFixed(1)+"%): "+fmt(two);}
+else{value=futureValue(amount,rate,years,frequency);label="PROJECTED FUTURE VALUE";detail="Total contributions: "+fmt(invested)+" · Estimated growth: "+fmt(value-invested);}
 const real=value/Math.pow(1+inflation/100,years);
 $("result-label").textContent=label;$("reg-value").textContent=fmt(value);
 $("reg-detail").textContent=detail;$("reg-real").textContent="Approximate value in today's purchasing power (at "+inflation.toFixed(1)+"% assumed inflation): "+fmt(real)+".";
 }
-document.querySelectorAll(".reg-tab").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".reg-tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));$("goal-field").hidden=mode!=="goal";$("compare-rate-field").hidden=mode!=="compare";$("amount-label").textContent=mode==="goal"?"Target amount":"Monthly contribution";$("amount-label").htmlFor=mode==="goal"?"reg-target":"reg-amount";$("reg-amount").parentElement.hidden=mode==="goal";$("goal-field").hidden=mode!=="goal";$("result-label").textContent="READY TO CALCULATE";$("reg-value").textContent="—";$("reg-detail").textContent="Update the assumptions and calculate."; $("reg-real").textContent="";}));
+document.querySelectorAll(".reg-tab").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".reg-tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));$("goal-field").hidden=mode!=="goal";$("compare-rate-field").hidden=mode!=="compare";$("amount-label").textContent=mode==="goal"?"Target amount":$("reg-frequency").value==="lump"?"One-time investment":"Contribution amount";$("amount-label").htmlFor=mode==="goal"?"reg-target":"reg-amount";$("contribution-field").hidden=mode==="goal";$("frequency-field").hidden=mode==="goal";$("goal-field").hidden=mode!=="goal";$("result-label").textContent="READY TO CALCULATE";$("reg-value").textContent="—";$("reg-detail").textContent="Update the assumptions and calculate."; $("reg-real").textContent="";}));
+$("reg-frequency").addEventListener("change",()=>{$("amount-label").textContent=$("reg-frequency").value==="lump"?"One-time investment":$("reg-frequency").value==="annual"?"Annual contribution":"Monthly contribution";calculate();});
+["reg-amount","reg-target","reg-years","reg-rate","reg-inflation","reg-rate2"].forEach(id=>$(id).addEventListener("input",calculate));
 $("reg-calculate").addEventListener("click",calculate);
-$("reg-reset").addEventListener("click",()=>{$("reg-amount").value=500;$("reg-target").value=100000;$("reg-years").value=15;$("reg-rate").value=6;$("reg-inflation").value=2.5;$("reg-rate2").value=4;calculate();});
+$("reg-reset").addEventListener("click",()=>{$("reg-amount").value=500;$("reg-target").value=100000;$("reg-years").value=15;$("reg-rate").value=6;$("reg-inflation").value=2.5;$("reg-rate2").value=4;$("reg-frequency").value="monthly";$("amount-label").textContent="Monthly contribution";calculate();});
 calculate();
 })();
 </script>
