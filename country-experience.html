@@ -1,1 +1,126 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Country workspace | PLANKARTA</title><link rel="stylesheet" href="assets/css/styles.css"><link rel="icon" href="/favicon.png"></head><body class="country-page"><main class="regional-shell"><a class="country-brand" href="country.html"><img src="assets/images/plankarta-desktop-logo.svg" alt=""> PLANKARTA</a><section class="regional-card"><div class="regional-flag" id="regional-flag">🌍</div><span class="country-kicker">YOUR COUNTRY WORKSPACE</span><h1 id="regional-title">Preparing your local experience</h1><p id="regional-copy">Your selected country will determine the currency and local financial context.</p><div class="regional-currency" id="regional-currency"></div><p class="regional-note"><strong>Local financial data is not yet verified.</strong> We are not displaying Indian products, tax rules or interest-rate assumptions as if they applied to your country. Country-specific products, current rates, tax treatment and inflation assumptions must be verified before financial calculators are enabled for this region.</p><a class="btn btn-primary" href="country.html">Change country</a></section></main><script src="assets/js/country-config.js"></script><script>(function(){const c=window.PlankartaCountries.get(window.PlankartaCountries.getSelected());if(!c){location.replace("country.html");return;}document.getElementById("regional-flag").textContent=c.flag;document.getElementById("regional-title").textContent="Welcome to PLANKARTA "+c.name;document.getElementById("regional-copy").textContent="Your selected workspace uses "+c.name+" as its financial region.";document.getElementById("regional-currency").textContent="Local currency: "+c.currency+" ("+c.symbol+")";})();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Country-specific financial planning tools, local investment accounts, tax references and currency-aware wealth projections from PLANKARTA.">
+<title>Country Financial Workspace | PLANKARTA</title>
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="assets/css/styles.css">
+<style>
+:root{--reg-bg:#f3f6fb;--reg-ink:#17243a;--reg-muted:#65748a;--reg-navy:#10233f;--reg-blue:#234a70;--reg-gold:#d5ad67;--reg-line:#e0e7f0}
+body.regional-app{margin:0;background:var(--reg-bg);color:var(--reg-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.reg-wrap{max-width:1180px;margin:auto;padding:22px}
+.reg-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.reg-brand{display:flex;align-items:center;gap:10px;color:var(--reg-navy);font-weight:900;letter-spacing:.08em;text-decoration:none}.reg-brand img{width:42px}
+.reg-back{color:var(--reg-blue);font-weight:700;text-decoration:none}
+.reg-hero{background:linear-gradient(120deg,#10233f,#234a70 68%,#315d7e);border-radius:26px;padding:clamp(24px,5vw,54px);color:#fff;position:relative;overflow:hidden;box-shadow:0 22px 55px #17365722}
+.reg-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff25;border-radius:50%;right:-100px;top:-190px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff07}
+.reg-eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f0d8a8;font-weight:800}
+.reg-hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;max-width:760px;margin:14px 0}
+.reg-hero p{color:#d6e2ef;max-width:720px;line-height:1.65}
+.reg-currency{display:inline-flex;align-items:center;gap:9px;border:1px solid #ffffff45;background:#ffffff12;border-radius:999px;padding:9px 15px;font-weight:750;margin-top:8px}
+.reg-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin:22px 0}
+.reg-card{background:#fff;border:1px solid var(--reg-line);border-radius:18px;padding:22px;box-shadow:0 8px 26px #142d4a08;min-width:0}
+.reg-card h2,.reg-card h3{color:var(--reg-navy);margin:0 0 10px}.reg-card p{color:var(--reg-muted);line-height:1.55}
+.reg-span-8{grid-column:span 8}.reg-span-4{grid-column:span 4}.reg-span-12{grid-column:span 12}
+.reg-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.reg-product{border:1px solid var(--reg-line);border-radius:14px;padding:16px;background:linear-gradient(145deg,#fff,#f8fafd)}
+.reg-product strong{display:block;color:#173657;margin-bottom:6px}.reg-product p{font-size:.88rem;margin:0}
+.reg-rule{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--reg-line)}.reg-rule:last-child{border:0}.reg-rule b{display:block;color:var(--reg-navy);margin-bottom:4px}.reg-rule small{color:var(--reg-muted);line-height:1.5}
+.reg-rule-mark{flex:0 0 34px;height:34px;border-radius:10px;background:#f4ead7;color:#8c682e;display:grid;place-items:center;font-weight:900}
+.reg-field{display:grid;gap:7px;margin:14px 0}.reg-field label{font-size:.87rem;font-weight:750;color:#34465e}.reg-field input,.reg-field select{width:100%;box-sizing:border-box;border:1px solid #ccd6e3;border-radius:10px;padding:12px;font:inherit;color:#1a2b42;background:white}
+.reg-field input:focus,.reg-field select:focus{outline:3px solid #d9e7f5;border-color:#527da5}
+.reg-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.reg-tab{border:1px solid #d4deea;background:#fff;border-radius:999px;padding:9px 14px;font-weight:750;color:#52637a;cursor:pointer}.reg-tab[aria-selected=true]{background:var(--reg-navy);border-color:var(--reg-navy);color:white}
+.reg-result{background:#f0f5fa;border:1px solid #dce7f1;border-radius:14px;padding:18px;margin-top:16px}.reg-result small{color:#65748a;font-weight:700}.reg-result strong{display:block;font-size:clamp(1.5rem,4vw,2.25rem);color:#153a5c;margin:6px 0}.reg-result p{margin:5px 0 0;font-size:.88rem}
+.reg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.reg-btn{border:0;border-radius:10px;padding:12px 17px;background:#153a5c;color:#fff;font-weight:800;cursor:pointer;text-decoration:none}.reg-btn.secondary{background:#edf2f7;color:#28435f}
+.reg-sources{display:flex;flex-wrap:wrap;gap:10px}.reg-sources a{color:#23547e;font-weight:750;font-size:.86rem}
+.reg-disclaimer{background:#fff8e9;border:1px solid #efdfb9;border-left:4px solid #c89d52;border-radius:12px;padding:15px;color:#675536;font-size:.88rem;line-height:1.55}
+.reg-footer{text-align:center;color:#8190a3;font-size:.8rem;padding:25px}
+@media(max-width:760px){.reg-wrap{padding:14px}.reg-span-8,.reg-span-4{grid-column:span 12}.reg-products{grid-template-columns:1fr}.reg-hero{border-radius:19px}.reg-card{padding:17px}}
+</style>
+</head>
+<body class="regional-app">
+<div class="reg-wrap">
+<header class="reg-top"><a class="reg-brand" href="country.html"><img src="assets/images/plankarta-round-logo.svg" alt=""> PLANKARTA</a><a class="reg-back" href="country.html">← Change country</a></header>
+<section class="reg-hero">
+<div class="reg-eyebrow" id="reg-eyebrow">YOUR LOCAL FINANCIAL WORKSPACE</div>
+<h1 id="reg-title">Build a clearer picture of your financial future.</h1>
+<p id="reg-intro">Country-specific financial planning, in your local currency.</p>
+<div class="reg-currency"><span id="reg-flag">🌍</span><span id="reg-currency">Local currency</span></div>
+</section>
+<div class="reg-grid">
+<section class="reg-card reg-span-8">
+<h2>Financial products in your country</h2><p id="reg-product-intro">Understand the accounts and investment options commonly used in this market.</p>
+<div class="reg-products" id="reg-products"></div>
+</section>
+<section class="reg-card reg-span-4">
+<h2>Rules &amp; policy snapshot</h2><p id="reg-rule-intro">Key official limits and tax context. Eligibility depends on your circumstances.</p>
+<div id="reg-rules"></div>
+</section>
+<section class="reg-card reg-span-8">
+<h2>Plan your wealth</h2><p>Use the same core planning tools, with amounts displayed in your selected country's currency. Returns and inflation below are your own planning assumptions—not published or guaranteed rates.</p>
+<div class="reg-tools" role="tablist" aria-label="Financial planning tools">
+<button class="reg-tab" type="button" data-mode="growth" aria-selected="true">Wealth projection</button>
+<button class="reg-tab" type="button" data-mode="goal" aria-selected="false">Goal planner</button>
+<button class="reg-tab" type="button" data-mode="compare" aria-selected="false">Scenario comparison</button>
+</div>
+<div class="reg-field"><label for="reg-amount" id="amount-label">Monthly contribution</label><input id="reg-amount" type="number" min="1" step="100" value="500"></div>
+<div class="reg-field" id="goal-field" hidden><label for="reg-target">Target amount</label><input id="reg-target" type="number" min="1" step="1000" value="100000"></div>
+<div class="reg-field"><label for="reg-years">Time horizon (years)</label><input id="reg-years" type="number" min="1" max="60" value="15"></div>
+<div class="reg-field"><label for="reg-rate">Assumed annual return (%)</label><input id="reg-rate" type="number" min="-50" max="50" step=".1" value="6"></div>
+<div class="reg-field"><label for="reg-inflation">Assumed annual inflation (%)</label><input id="reg-inflation" type="number" min="0" max="30" step=".1" value="2.5"></div>
+<div class="reg-field" id="compare-rate-field" hidden><label for="reg-rate2">Second scenario return (%)</label><input id="reg-rate2" type="number" min="-50" max="50" step=".1" value="4"></div>
+<div class="reg-result" aria-live="polite"><small id="result-label">PROJECTED FUTURE VALUE</small><strong id="reg-value">—</strong><p id="reg-detail"></p><p id="reg-real"></p></div>
+<div class="reg-actions"><button class="reg-btn" type="button" id="reg-calculate">Calculate projection</button><button class="reg-btn secondary" type="button" id="reg-reset">Reset assumptions</button></div>
+</section>
+<aside class="reg-card reg-span-4">
+<h2>How to use this workspace</h2>
+<div class="reg-rule"><div class="reg-rule-mark">1</div><div><b>Choose your amount</b><small>Enter the amount you can invest monthly, or your target amount.</small></div></div>
+<div class="reg-rule"><div class="reg-rule-mark">2</div><div><b>Set your assumptions</b><small>Use a return and inflation assumption appropriate to your own research and risk profile.</small></div></div>
+<div class="reg-rule"><div class="reg-rule-mark">3</div><div><b>Compare purchasing power</b><small>See an inflation-adjusted estimate alongside the nominal future value.</small></div></div>
+<div class="reg-disclaimer">This is a mathematical planning estimate. It does not calculate personal income tax, capital-gains tax, fees, product eligibility or local withholding. Review official rules before acting.</div>
+</aside>
+<section class="reg-card reg-span-12"><h2>Official information &amp; references</h2><p>Use these government and regulator resources to verify current limits, eligibility and tax treatment.</p><div class="reg-sources" id="reg-sources"></div></section>
+</div>
+<footer class="reg-footer">© 2026 PLANKARTA · Educational planning estimates only · Not financial, investment or tax advice.</footer>
+</div>
+<script src="assets/js/country-config.js"></script>
+<script>
+(function(){
+"use strict";
+const profiles={
+US:{title:"Plan in US dollars. Build with clarity.",intro:"Explore US savings and retirement accounts, then model how regular contributions may grow over time.",products:[["401(k) / 403(b)","Employer-sponsored retirement plans. Traditional contributions are generally pre-tax; Roth contributions are after-tax where offered."],["Traditional & Roth IRA","Individual retirement accounts with different contribution and withdrawal tax treatment; eligibility and income rules apply."],["High-yield savings & CDs","Bank deposit products with variable or fixed terms. Compare APY, early-withdrawal terms and FDIC/NCUA coverage."],["Brokerage accounts & ETFs","Flexible market investments. Values can fall, and dividends or realised gains may be taxable."]],rules:[["2026 401(k) deferral limit","US$24,500 for employee elective deferrals; catch-up rules may increase the limit for eligible people."],["2026 IRA contribution limit","US$7,500 combined across Traditional and Roth IRAs, or taxable compensation if lower; US$8,600 if age 50+."],["Tax treatment","Federal and state tax treatment varies. Traditional and Roth accounts have different rules; income limits can affect Roth IRA eligibility."]],sources:[["IRS — 401(k) limits","https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"],["IRS — IRA limits","https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits"],["FDIC deposit insurance","https://www.fdic.gov/resources/deposit-insurance/"]]},
+AE:{title:"Plan in dirhams. Make every goal count.",intro:"A UAE-focused workspace for bank deposits, sukuk and market investments, with local tax context.",products:[["Savings & term deposits","Bank accounts and fixed-term deposits. Compare profit/interest rate, term, early closure conditions and bank disclosures."],["Government & corporate sukuk","Sharia-compliant investment certificates. Returns and capital value depend on structure, issuer and market conditions."],["Bonds & ETFs","Access to diversified market exposure through regulated providers. Currency, market and product risks apply."],["Retirement & end-of-service benefits","Employment-related end-of-service benefits and qualifying savings plans depend on employer, scheme and applicable rules."]],rules:[["Personal income tax","The UAE does not levy personal income tax on individuals. This does not remove tax obligations in another country or taxes on business activity."],["VAT context","The standard UAE VAT rate is 5% on applicable supplies; VAT is not a personal investment-income tax."],["Deposits & protection","Do not assume a universal government deposit-guarantee limit. Check the bank's terms, regulator status and product-specific protections."]],sources:[["UAE Government — Taxation","https://u.ae/en/information-and-services/finance-and-investment/taxation"],["UAE Central Bank","https://www.centralbank.ae/en/"],["Securities & Commodities Authority","https://www.sca.gov.ae/en/"]]},
+GB:{title:"Plan in pounds. Make your money work towards tomorrow.",intro:"Explore UK savings, ISA and pension structures and model long-term goals in pounds sterling.",products:[["Cash ISA","Eligible UK residents can save cash tax-free within the annual ISA subscription allowance."],["Stocks & Shares ISA","A tax-advantaged wrapper for eligible investments. Investment value can fall; provider and fund charges apply."],["Workplace & personal pensions","Pension contributions may receive tax relief, subject to annual allowance and other rules. Access is generally restricted until the applicable minimum pension age."],["Cash savings & fixed-rate bonds","Compare AER, FSCS eligibility, access restrictions and whether the rate is fixed or variable."]],rules:[["2026–27 ISA allowance","£20,000 total annual subscription limit across adult ISA types, subject to eligibility and account rules."],["Pension annual allowance","Generally £60,000 for 2026–27; tapering and the money purchase annual allowance can reduce this for some people."],["Tax residence matters","Income tax, capital gains and savings tax depend on residence, income, product wrapper and individual circumstances."]],sources:[["GOV.UK — ISAs","https://www.gov.uk/individual-savings-accounts"],["GOV.UK — Pension annual allowance","https://www.gov.uk/tax-on-your-private-pension/annual-allowance"],["FSCS protection","https://www.fscs.org.uk/what-we-cover/banks-building-societies/"]]},
+CA:{title:"Plan in Canadian dollars. Grow with a Canadian perspective.",intro:"Compare registered savings plans and investment choices while keeping contribution-room rules in view.",products:[["Tax-Free Savings Account (TFSA)","Investment income and withdrawals are generally tax-free. Contribution room is personal and over-contributions can trigger tax."],["Registered Retirement Savings Plan (RRSP)","Contributions may be deductible within your personal deduction limit; withdrawals are generally taxable."],["First Home Savings Account (FHSA)","For eligible first-time home buyers. Contributions may be deductible and qualifying home withdrawals may be tax-free."],["GICs, HISA & ETFs","Compare guaranteed investment certificates, savings rates and market investments; terms and risks differ."]],rules:[["2026 TFSA annual dollar limit","C$7,000 added to eligible individuals' cumulative room. Check your own CRA room before contributing."],["2026 RRSP dollar limit","C$33,810 maximum annual limit, but your personal deduction room is generally based on 18% of prior-year earned income, adjusted for pension amounts and unused room."],["Tax is jurisdiction-specific","Federal and provincial/territorial tax rules can both apply. Registered-plan eligibility and room are personal."]],sources:[["CRA — TFSA contribution room","https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html"],["CRA — RRSP deduction limit","https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html"],["CDIC deposit protection","https://www.cdic.ca/your-coverage/"]]},
+AU:{title:"Plan in Australian dollars. Build for the long term.",intro:"Explore Australian superannuation, deposits and investments with contribution caps and tax context in view.",products:[["Superannuation","Retirement savings generally invested through super funds. Access is restricted until a condition of release is met."],["Concessional contributions","Employer contributions and eligible salary-sacrifice or deductible personal contributions count towards the concessional cap."],["Savings & term deposits","Compare interest rates, terms and Financial Claims Scheme eligibility for covered deposits."],["ETFs & managed funds","Market-linked investments with management fees, market risk and possible tax consequences."]],rules:[["2026–27 concessional cap","A$32,500 from 1 July 2026. Employer contributions and eligible personal contributions count towards this cap."],["Carry-forward rules","Some people with a total super balance below the applicable threshold may use unused concessional cap amounts from prior years."],["Tax & residency","Super tax treatment, capital gains and personal income tax depend on fund type, age, residency and individual circumstances."]],sources:[["ATO — Contributions caps","https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps"],["ATO — Super for individuals","https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families"],["Financial Claims Scheme","https://www.apra.gov.au/financial-claims-scheme"]]},
+SG:{title:"Plan in Singapore dollars. Shape your financial future.",intro:"Understand CPF, SRS and Singapore savings and investment choices, with rules that differ by age and residency status.",products:[["Central Provident Fund (CPF)","Mandatory social security savings for eligible Singapore citizens and permanent residents. Contributions are allocated across CPF accounts."],["Supplementary Retirement Scheme (SRS)","Voluntary retirement savings scheme with tax relief on contributions and specific withdrawal tax concessions."],["Singapore Savings Bonds & T-bills","Government securities with defined issuance terms. Returns, holding periods and redemption conditions differ."],["Fixed deposits & ETFs","Compare bank deposit rates and diversified market investments, including fees and investment risk."]],rules:[["CPF contribution rates","For eligible Singapore citizens and third-year-onward PRs with monthly wages above S$750, total rates from Jan 2026 vary by age: 37% up to age 55, then lower age-banded rates."],["SRS annual cap","S$15,300 for citizens/PRs and S$35,700 for foreigners. Foreigners must make the required annual declaration to the SRS operator."],["CPF eligibility","CPF rates depend on age, citizenship/PR status, wage level and PR year. Do not apply the headline rate to every worker."]],sources:[["CPF Board — Contribution rates","https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay"],["IRAS — SRS contributions","https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/special-tax-schemes/srs-contributions"],["SDIC — Deposit insurance","https://www.sdic.org.sg/"]]}
+};
+const country=window.PlankartaCountries.get(window.PlankartaCountries.getSelected());
+if(!country||country.code==="IN"||!profiles[window.PlankartaCountries.getSelected()]){location.replace("country.html");return;}
+const code=window.PlankartaCountries.getSelected(),p=profiles[code],fmt=n=>new Intl.NumberFormat(country.locale,{style:"currency",currency:country.currency,maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);
+document.title=country.name+" Financial Workspace | PLANKARTA";
+document.getElementById("reg-eyebrow").textContent=country.name.toUpperCase()+" FINANCIAL WORKSPACE";
+document.getElementById("reg-title").textContent=p.title;document.getElementById("reg-intro").textContent=p.intro;
+document.getElementById("reg-flag").textContent=country.flag;document.getElementById("reg-currency").textContent=country.currency+" · "+country.symbol+" · "+country.name;
+document.getElementById("reg-products").innerHTML=p.products.map(x=>'<article class="reg-product"><strong>'+x[0]+'</strong><p>'+x[1]+'</p></article>').join("");
+document.getElementById("reg-rules").innerHTML=p.rules.map((x,i)=>'<div class="reg-rule"><div class="reg-rule-mark">'+(i+1)+'</div><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></div>').join("");
+document.getElementById("reg-sources").innerHTML=p.sources.map(x=>'<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+' ↗</a>').join("");
+let mode="growth";const $=id=>document.getElementById(id);
+function futureValue(monthly,rate,years){const n=years*12,r=Math.pow(1+rate/100,1/12)-1;return r===0?monthly*n:monthly*(Math.pow(1+r,n)-1)/r;}
+function calculate(){
+const amount=Math.max(0,Number($("reg-amount").value)||0),years=Math.min(60,Math.max(1,Number($("reg-years").value)||1)),inflation=Math.max(0,Number($("reg-inflation").value)||0),rate=Number($("reg-rate").value)||0,invested=amount*years*12;
+let value,detail,label;
+if(mode==="goal"){const target=Math.max(0,Number($("reg-target").value)||0),r=Math.pow(1+rate/100,1/12)-1,n=years*12;value=r===0?target/n:target*r/(Math.pow(1+r,n)-1);label="ESTIMATED MONTHLY CONTRIBUTION NEEDED";detail="Total contributions: "+fmt(value*n)+" · Target: "+fmt(target);}
+else if(mode==="compare"){const second=Number($("reg-rate2").value)||0,one=futureValue(amount,rate,years),two=futureValue(amount,second,years);value=one;label="SCENARIO COMPARISON";detail="Scenario A ("+rate.toFixed(1)+"%): "+fmt(one)+" · Scenario B ("+second.toFixed(1)+"%): "+fmt(two);}
+else{value=futureValue(amount,rate,years);label="PROJECTED FUTURE VALUE";detail="Total contributions: "+fmt(invested)+" · Estimated growth: "+fmt(value-invested);}
+const real=value/Math.pow(1+inflation/100,years);
+$("result-label").textContent=label;$("reg-value").textContent=fmt(value);
+$("reg-detail").textContent=detail;$("reg-real").textContent="Approximate value in today's purchasing power (at "+inflation.toFixed(1)+"% assumed inflation): "+fmt(real)+".";
+}
+document.querySelectorAll(".reg-tab").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".reg-tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));$("goal-field").hidden=mode!=="goal";$("compare-rate-field").hidden=mode!=="compare";$("amount-label").textContent=mode==="goal"?"Target amount":"Monthly contribution";$("amount-label").htmlFor=mode==="goal"?"reg-target":"reg-amount";$("reg-amount").parentElement.hidden=mode==="goal";$("goal-field").hidden=mode!=="goal";$("result-label").textContent="READY TO CALCULATE";$("reg-value").textContent="—";$("reg-detail").textContent="Update the assumptions and calculate."; $("reg-real").textContent="";}));
+$("reg-calculate").addEventListener("click",calculate);
+$("reg-reset").addEventListener("click",()=>{$("reg-amount").value=500;$("reg-target").value=100000;$("reg-years").value=15;$("reg-rate").value=6;$("reg-inflation").value=2.5;$("reg-rate2").value=4;calculate();});
+calculate();
+})();
+</script>
+</body></html>
