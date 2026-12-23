@@ -6,6 +6,7 @@
 <title>Country Financial Workspace | PLANKARTA</title>
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="assets/css/styles.css">
 <style>
+.reg-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 20px;padding:9px;background:#fff;border:1px solid #e0e7f0;border-radius:14px;box-shadow:0 8px 26px #142d4a08}.reg-nav a{padding:10px 13px;border-radius:9px;color:#40536b;text-decoration:none;font-size:.88rem;font-weight:750}.reg-nav a:hover,.reg-nav a:focus-visible,.reg-nav a[aria-current=page]{background:#10233f;color:#fff}.reg-nav .reg-country-link{margin-left:auto;background:#f2f5f8;color:#234a70}.reg-extra{margin:22px 0}.reg-table-wrap{overflow-x:auto}.reg-table{width:100%;border-collapse:collapse;min-width:620px}.reg-table th,.reg-table td{padding:13px;text-align:left;border-bottom:1px solid #e0e7f0;vertical-align:top}.reg-table th{color:#10233f;background:#f5f8fb}.reg-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.reg-guide{border:1px solid #e0e7f0;border-radius:14px;padding:16px;background:#fbfcfe}.reg-guide h3{margin:0 0 7px}.reg-guide p{font-size:.9rem;margin:0}.reg-about{line-height:1.65}.reg-menu-toggle{display:none}
 :root{--reg-bg:#f3f6fb;--reg-ink:#17243a;--reg-muted:#65748a;--reg-navy:#10233f;--reg-blue:#234a70;--reg-gold:#d5ad67;--reg-line:#e0e7f0}
 body.regional-app{margin:0;background:var(--reg-bg);color:var(--reg-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 .reg-wrap{max-width:1180px;margin:auto;padding:22px}
@@ -35,12 +36,21 @@ body.regional-app{margin:0;background:var(--reg-bg);color:var(--reg-ink);font-fa
 .reg-sources{display:flex;flex-wrap:wrap;gap:10px}.reg-sources a{color:#23547e;font-weight:750;font-size:.86rem}
 .reg-disclaimer{background:#fff8e9;border:1px solid #efdfb9;border-left:4px solid #c89d52;border-radius:12px;padding:15px;color:#675536;font-size:.88rem;line-height:1.55}
 .reg-footer{text-align:center;color:#8190a3;font-size:.8rem;padding:25px}
-@media(max-width:760px){.reg-wrap{padding:14px}.reg-span-8,.reg-span-4{grid-column:span 12}.reg-products{grid-template-columns:1fr}.reg-hero{border-radius:19px}.reg-card{padding:17px}}
+@media(max-width:760px){.reg-wrap{padding:14px}.reg-span-8,.reg-span-4{grid-column:span 12}.reg-products{grid-template-columns:1fr}.reg-hero{border-radius:19px}.reg-card{padding:17px}.reg-nav{gap:3px}.reg-nav a{font-size:.78rem;padding:9px}.reg-nav .reg-country-link{margin-left:0}.reg-guide-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="regional-app">
 <div class="reg-wrap">
-<header class="reg-top"><a class="reg-brand" href="country.html"><img src="assets/images/plankarta-round-logo.svg" alt=""> PLANKARTA</a><a class="reg-back" href="country.html">← Change country</a></header>
+<header class="reg-top" id="top"><a class="reg-brand" href="#top"><img src="assets/images/plankarta-round-logo.svg" alt=""> PLANKARTA</a><span class="reg-back" id="reg-country-label">Your country workspace</span></header>
+<nav class="reg-nav" aria-label="Main navigation">
+<a href="#top" data-view="home">Home</a>
+<a href="#comparison" data-view="comparison">Scheme Comparison</a>
+<a href="#planner" data-view="planner">Karta Planner</a>
+<a href="#goal" data-view="goal">Goal Planner</a>
+<a href="#guides" data-view="guides">Guides</a>
+<a href="#about" data-view="about">About</a>
+<a class="reg-country-link" href="country.html">Change Country</a>
+</nav>
 <section class="reg-hero">
 <div class="reg-eyebrow" id="reg-eyebrow">YOUR LOCAL FINANCIAL WORKSPACE</div>
 <h1 id="reg-title">Build a clearer picture of your financial future.</h1>
@@ -56,7 +66,7 @@ body.regional-app{margin:0;background:var(--reg-bg);color:var(--reg-ink);font-fa
 <h2>Rules &amp; policy snapshot</h2><p id="reg-rule-intro">Key official limits and tax context. Eligibility depends on your circumstances.</p>
 <div id="reg-rules"></div>
 </section>
-<section class="reg-card reg-span-8">
+<section class="reg-card reg-span-8" id="planner">
 <h2>Plan your wealth</h2><p>Use the same core planning tools, with amounts displayed in your selected country's currency. Returns and inflation below are your own planning assumptions—not published or guaranteed rates.</p>
 <div class="reg-tools" role="tablist" aria-label="Financial planning tools">
 <button class="reg-tab" type="button" data-mode="growth" aria-selected="true">Wealth projection</button>
@@ -79,6 +89,16 @@ body.regional-app{margin:0;background:var(--reg-bg);color:var(--reg-ink);font-fa
 <div class="reg-rule"><div class="reg-rule-mark">3</div><div><b>Compare purchasing power</b><small>See an inflation-adjusted estimate alongside the nominal future value.</small></div></div>
 <div class="reg-disclaimer">This is a mathematical planning estimate. It does not calculate personal income tax, capital-gains tax, fees, product eligibility or local withholding. Review official rules before acting.</div>
 </aside>
+<section class="reg-card reg-span-12 reg-extra" id="comparison">
+<h2>Scheme Comparison</h2><p>Compare the main financial product categories available in this country. Rates and tax outcomes vary by provider and personal circumstances; verify current terms before deciding.</p>
+<div class="reg-table-wrap"><table class="reg-table"><thead><tr><th>Product / account</th><th>Typical purpose</th><th>Access &amp; risk</th><th>Tax / protection note</th></tr></thead><tbody id="reg-comparison-rows"></tbody></table></div>
+</section>
+<section class="reg-card reg-span-12 reg-extra" id="guides">
+<h2>Guides &amp; learning centre</h2><p>Start with the financial concepts relevant to your selected country.</p><div class="reg-guide-grid" id="reg-guide-grid"></div>
+</section>
+<section class="reg-card reg-span-12 reg-extra" id="about">
+<h2>About PLANKARTA</h2><div class="reg-about"><p>PLANKARTA helps people understand financial choices, plan future goals and compare how assumptions affect long-term wealth. This workspace adapts its currency and country context to your selected market.</p><p>Our projections are educational mathematical estimates. They are not live product quotes, personalised tax calculations, investment recommendations or guarantees. Product eligibility, tax residence, fees, withdrawal rules and deposit protection must be checked with the relevant provider and official authority.</p><p><strong>Privacy:</strong> this workspace calculates in your browser and does not require you to submit financial details to use its calculators.</p></div>
+</section>
 <section class="reg-card reg-span-12"><h2>Official information &amp; references</h2><p>Use these government and regulator resources to verify current limits, eligibility and tax treatment.</p><div class="reg-sources" id="reg-sources"></div></section>
 </div>
 <footer class="reg-footer">© 2026 PLANKARTA · Educational planning estimates only · Not financial, investment or tax advice.</footer>
@@ -122,7 +142,32 @@ $("reg-frequency").addEventListener("change",()=>{$("amount-label").textContent=
 ["reg-amount","reg-target","reg-years","reg-rate","reg-inflation","reg-rate2"].forEach(id=>$(id).addEventListener("input",calculate));
 $("reg-calculate").addEventListener("click",calculate);
 $("reg-reset").addEventListener("click",()=>{$("reg-amount").value=500;$("reg-target").value=100000;$("reg-years").value=15;$("reg-rate").value=6;$("reg-inflation").value=2.5;$("reg-rate2").value=4;$("reg-frequency").value="monthly";$("amount-label").textContent="Monthly contribution";calculate();});
+
+// Country-specific comparison and learning content
+const comparisonData={
+US:[["401(k) / 403(b)","Employer retirement saving","Usually restricted until qualifying retirement events; investments can fluctuate.","Plan tax treatment and fees vary; verify plan documents."],["Traditional / Roth IRA","Individual retirement saving","Retirement-focused; withdrawal rules and penalties may apply.","Different contribution and withdrawal tax treatment; eligibility limits apply."],["Savings / CDs","Cash reserve and fixed-term saving","Savings access varies; CDs may charge for early withdrawal.","Check FDIC/NCUA coverage and account ownership rules."],["Brokerage / ETFs","Long-term market investing","Market value can fall; no guaranteed return.","Dividends and realised gains may be taxable."]],
+AE:[["Savings / term deposits","Cash reserve and planned saving","Access and early closure terms vary.","Check bank and product terms; no universal protection limit assumed."],["Sukuk","Income-oriented investment exposure","Issuer, market and structure risks apply.","Review offering documents and regulatory status."],["Bonds / ETFs","Diversification and market exposure","Prices can fall; currency risk may apply.","Tax may depend on residence and other jurisdictions."],["End-of-service / savings plans","Employment-related retirement provision","Rules depend on employment and scheme.","Check employer scheme terms and applicable UAE rules."]],
+GB:[["Cash ISA","Tax-advantaged cash saving","Access depends on provider and ISA type.","ISA tax advantages subject to eligibility and current rules."],["Stocks & Shares ISA","Long-term investment wrapper","Investment value can fall; charges apply.","Qualifying ISA returns generally receive UK tax advantages."],["Pensions","Retirement saving","Access age and conditions apply.","Tax relief and annual allowance rules apply."],["Savings / fixed-rate bonds","Cash saving","Fixed terms may restrict access.","Check FSCS eligibility and provider status."]],
+CA:[["TFSA","Flexible tax-advantaged saving","Withdrawals generally flexible; room is personal.","Investment income and withdrawals generally tax-free; check CRA room."],["RRSP","Retirement saving","Withdrawals generally taxable.","Contributions may be deductible within personal room."],["FHSA","Eligible first-home saving","Qualifying withdrawal conditions apply.","Contribution deductions and qualifying withdrawals have special treatment."],["GIC / HISA / ETFs","Cash saving or market exposure","GIC terms vary; ETFs carry market risk.","Check CDIC eligibility for deposits and product-specific rules."]],
+AU:[["Superannuation","Retirement saving","Access restricted until a condition of release.","Contribution and withdrawal tax rules depend on circumstances."],["Savings / term deposits","Cash saving","Term and early withdrawal conditions vary.","Check Financial Claims Scheme eligibility."],["ETFs / managed funds","Diversified market exposure","Market value can fall; fees apply.","Tax treatment depends on distributions, gains and circumstances."],["Personal super contributions","Retirement top-ups","Preservation rules apply.","Deductibility and contribution caps must be checked."]],
+SG:[["CPF","Retirement, housing and healthcare saving","Withdrawal access is governed by CPF rules.","Eligibility and rates depend on citizenship/PR status, age and wages."],["SRS","Voluntary retirement saving","Early withdrawals can have tax consequences.","Tax relief and withdrawal concessions subject to rules."],["SSB / T-bills","Government securities","Terms and redemption differ by instrument.","Review current issuance details and eligibility."],["Deposits / ETFs","Cash saving or market exposure","ETF prices can fall; deposit terms vary.","Check SDIC coverage for eligible deposits."]]
+};
+const guideData={
+US:[["Retirement accounts","Understand 401(k), 403(b), Traditional IRA and Roth IRA differences."],["Cash reserves","Compare savings accounts, CDs, APY and deposit insurance."],["Investing basics","Learn diversification, ETF fees, volatility and taxable brokerage accounts."]],
+AE:[["Deposits & savings","Compare deposit terms, profit rates and early closure conditions."],["Sukuk & bonds","Understand issuer risk, structure, liquidity and market pricing."],["Employment benefits","Learn how end-of-service benefits and qualifying savings plans work."]],
+GB:[["ISAs explained","Compare Cash ISAs and Stocks & Shares ISAs."],["Pensions","Understand contributions, tax relief, annual allowance and access rules."],["Savings protection","Learn AER, fixed-rate terms and FSCS eligibility."]],
+CA:[["TFSA basics","Understand contribution room, withdrawals and over-contributions."],["RRSP & FHSA","Compare retirement and first-home saving tax treatment."],["GICs & ETFs","Learn deposit terms, market risk and CDIC coverage."]],
+AU:[["Superannuation","Understand preservation, contributions and conditions of release."],["Contribution caps","Learn concessional and non-concessional contribution concepts."],["Deposits & ETFs","Compare deposit protection, market risk and investment fees."]],
+SG:[["CPF overview","Understand CPF accounts, contribution rates and eligibility."],["SRS planning","Learn contribution tax relief and withdrawal treatment."],["Government securities","Compare Singapore Savings Bonds and T-bills."]]
+};
+const tbody=$("reg-comparison-rows"),guides=$("reg-guide-grid");
+tbody.innerHTML=(comparisonData[code]||[]).map(x=>"<tr>"+x.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("");
+guides.innerHTML=(guideData[code]||[]).map(x=>'<article class="reg-guide"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></article>').join("");
+$("reg-country-label").textContent=country.flag+" "+country.name+" · "+country.currency;
+document.querySelectorAll(".reg-nav a[data-view]").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".reg-nav a[data-view]").forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page");if(a.dataset.view==="goal"){mode="goal";document.querySelector('[data-mode="goal"]').click();}else if(a.dataset.view==="planner"){mode="growth";document.querySelector('[data-mode="growth"]').click();}}));
+
 calculate();
+const initialView=new URLSearchParams(location.search).get("view");if(initialView==="goal")document.querySelector('[data-mode="goal"]').click();else if(initialView==="planner")document.querySelector('[data-mode="growth"]').click();
 })();
 </script>
 </body></html>
