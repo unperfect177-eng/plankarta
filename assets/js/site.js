@@ -3,10 +3,8 @@
   "use strict";
   const path = window.location.pathname;
   const gateway = path.endsWith("/country.html");
-  const experience = path.endsWith("/country-experience.html");
   const base = new URL(".", window.location.href);
   const countryUrl = new URL("country.html", base).href;
-  const experienceUrl = new URL("country-experience.html", base).href;
   const sessionKey = "plankarta_country_session";
   const selected = sessionStorage.getItem("plankarta_country");
 
@@ -15,10 +13,6 @@
   // for the remainder of this tab's session.
   if (!gateway && !sessionStorage.getItem(sessionKey)) {
     window.location.replace(countryUrl);
-    return;
-  }
-  if (!gateway && !experience && selected && selected !== "IN") {
-    window.location.replace(experienceUrl);
     return;
   }
 
